@@ -22,6 +22,15 @@
 | seismogram-2004.jpg | Seismogram, 26 Dec 2004 — public domain |
 | san-andreas-fault.jpg | Wallace Creek offset, USGS/NASA — public domain |
 
+## img/vault/
+| File | Source |
+|---|---|
+| bmw-i7.jpg | Wikisympathisant, "2023-04 BMW i7 xDrive60 front", Wikimedia Commons, CC BY-SA 4.0, resized |
+| tesla-model3.jpg | Elise240SX, "2019 Tesla Model 3 Long Range Dual Motor", Wikimedia Commons, CC BY-SA 4.0, resized |
+| toyota-rav4.jpg | Harvey Bold, "2023 Toyota RAV4 Design PHEV", Wikimedia Commons, CC BY 4.0, resized |
+| bmw-idrive.jpg | Augustas Didžgalvis, "BMW i7 Dash and iDrive", Wikimedia Commons, CC BY-SA 4.0, resized |
+| tesla-interior.jpg | Oq10pass, "Tesla Model 3 Premium 2023 (3)", Wikimedia Commons, CC0, resized |
+
 ## img/rage/
 | File | Source |
 |---|---|

@@ -704,5 +704,84 @@ window.LESSONS = [
       phrases: "🗣️ Pitch phrases"
     },
     phaseCount: 8
+  },
+  {
+    n: 9,
+    title: "You own the car. Who owns the seat?",
+    theme: "vault",
+    icon: "💰",
+    from: "B2",
+    to: "C1",
+    groups: [
+      {
+        name: "The deal",
+        words: [
+          [
+            "hardware",
+            "the physical parts of a machine",
+            "The heated seats are hardware: they are already in the car."
+          ],
+          [
+            "software update",
+            "new code sent to a device that changes how it works",
+            "A software update made the motor no stronger and the car faster."
+          ],
+          [
+            "feature",
+            "one ability of a product, which can be switched on or off",
+            "Heated seats are a feature; the heating element is hardware."
+          ],
+          ["locked", "switched off by software until someone pays", "The feature was locked, not missing."],
+          [
+            "paywall",
+            "a block that only opens after you pay",
+            "The heated seats sat behind a paywall in the car's own menu."
+          ],
+          [
+            "microtransaction",
+            "a small payment for one item or permission inside a product",
+            "A car menu with prices is a shop full of microtransactions."
+          ],
+          ["upfront", "paid once, at the start", "Tesla asked for $2,000 upfront, and then stopped asking."],
+          ["recurring", "happening again every month or year", "A recurring fee never lets the buyer finish paying."],
+          [
+            "optional extra",
+            "something you choose to add when you buy a new car",
+            "Once, a heated seat was an optional extra you owned forever."
+          ],
+          ["resale value", "how much a car is worth when you sell it", "A feature that dies with the first owner hurts resale value."]
+        ]
+      },
+      {
+        name: "Word families: build the whole set",
+        words: [
+          [
+            "subscription",
+            "subscribe (v) → subscription (n) → subscriber (n) → subscription-based (adj)",
+            "A subscription buys permission for a month at a time."
+          ],
+          [
+            "ownership",
+            "own (v) → owner (n) → ownership (n)",
+            "The ownership of the software decides who can switch the seat on."
+          ],
+          [
+            "activation",
+            "activate (v) → activation (n) → active (adj) → inactive (adj)",
+            "Activation took one tap, and the fee took one year."
+          ],
+          [
+            "valuable",
+            "value (n/v) → valuable (adj) → valuation (n) → undervalued (adj)",
+            "A feature is only valuable if the buyer keeps it."
+          ]
+        ]
+      }
+    ],
+    labels: {
+      cards: "💰 Vault cards",
+      phrases: "🗣️ Negotiation phrases"
+    },
+    phaseCount: 8
   }
 ];

@@ -35,6 +35,7 @@ const THEME_FONTS = {
   wright: "family=Rye&family=Special+Elite&family=Bitter:wght@400;600;700",
   seismic: "family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600",
   vice: "family=Audiowide&family=JetBrains+Mono:wght@400;700",
+  vault: "family=Bebas+Neue",
 };
 const loadedFonts = new Set();
 function loadThemeFonts(name) {
@@ -238,6 +239,23 @@ const listenHtml = (l) => `<div class="listen">
 const readingHtml = (l) => `<div class="reading"><h3>${esc(l.reading.title)}</h3>
   ${l.reading.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}</div>`;
 
+// Money bin: a subscription menu with a live total. Nothing is saved — the bill is the talking point.
+// Each item is a "switch" (already fitted in the car) or a "service" (costs the company every month).
+const payHtml = (l) => `<div class="pay">
+  <h3>${esc(l.pay.title)}</h3>
+  <p class="pay-lead">${esc(l.pay.note)}</p>
+  <div class="pay-list">${l.pay.items.map(([name, price, kind, note]) => `
+    <label class="pay-item"><input type="checkbox" data-price="${price}" data-kind="${esc(kind)}">
+      <span class="pay-name">${esc(name)}<em>${esc(note)}</em></span>
+      <span class="pay-price">$${price}<small>/mo</small></span>
+      <span class="pay-kind ${esc(kind)}">${kind === "switch" ? "switch" : "service"}</span></label>`).join("")}</div>
+  <div class="pay-total">
+    <div><small>PER MONTH</small><b data-total="month">$0</b></div>
+    <div><small>OVER 3 YEARS</small><b data-total="three">$0</b></div>
+    <div><small>SWITCHES / SERVICES</small><b data-total="kinds">0 / 0</b></div>
+  </div>
+</div>`;
+
 // Select quiz. sections: [{name, items: [[label, answer, options]]}]. key: where the best score is saved.
 function quiz(root, sections, key) {
   let n = 0;
@@ -278,6 +296,10 @@ const rulesHtml = (l) => `<div class="rules">${l.rules.map((r) => `
 
 const answerKey = (items) => `<ol class="box">${items.map(([q, , a]) => `<li>${esc(q)} → <b>${esc(a)}</b></li>`).join("")}</ol>`;
 
+// Teacher key for the money bin: which items are switches and which are services, with the reason.
+const payKey = (l) => `<ol class="box">${l.pay.items.map(([name, price, kind, note]) =>
+  `<li><b>${esc(name)}</b> · $${price}/mo · <b>${kind === "switch" ? "SWITCH — nothing to run" : "SERVICE — monthly cost"}</b> · ${esc(note)}</li>`).join("")}</ol>`;
+
 // ---------- Teacher ----------
 
 function renderTeacherLesson(l) {
@@ -308,6 +330,7 @@ function renderTeacherLesson(l) {
     ${l.story ? `<h2>Case study story</h2>${storyHtml(l)}` : ""}
     ${l.listen ? `<h2>Listening script</h2><div class="box">${l.listen.script.map((p) => `<p>${esc(p)}</p>`).join("")}</div>` : ""}
     ${l.rules ? `<h2>Grammar</h2>${rulesHtml(l)}` : ""}
+    ${l.pay ? `<h2>Money bin — switch or service?</h2>${payKey(l)}` : ""}
     ${l.drill ? `<h2>Gap-fill answers</h2>${answerKey(l.drill)}` : ""}
     ${l.transform ? `<h2>Transformation answers</h2>${answerKey(l.transform)}` : ""}
     <h2>Words (${wordsOf(l).length})</h2>${vocabHtml(l, false)}
@@ -394,6 +417,7 @@ function renderStudentLesson(l) {
   const gates = [
     [...g("warmup", "Where would you rather be?", "Look at the two postcards. Choose one and say why."), warmupHtml(l)],
     l.reading && [...g("reading", "Reading", "Read once fast, then read again for details."), readingHtml(l)],
+    l.pay && [...g("pay", "The money bin", "Tick what you would pay for and watch the total."), payHtml(l)],
     l.story && [...g("story", "Case study", "Read the story. What exactly happened, and why?"), storyHtml(l)],
     l.listen && [...g("listen", "Listening", "Put the phone down and listen once. Then answer, and only then open the transcript."), listenHtml(l)],
     l.rules && [...g("rules", "Grammar check-in", "Read each card and the examples. Notice when we use each form."), rulesHtml(l)],
@@ -437,6 +461,19 @@ function renderStudentLesson(l) {
     store.set("ticks", all);
     cb.closest(".task").classList.toggle("checked", cb.checked);
   }));
+  const pay = $app.querySelector(".pay");
+  if (pay) {
+    const draw = () => {
+      const picked = [...pay.querySelectorAll("input:checked")].map((i) => ({ price: Number(i.dataset.price), kind: i.dataset.kind }));
+      const month = picked.reduce((s, x) => s + x.price, 0);
+      const switches = picked.filter((x) => x.kind === "switch").length;
+      pay.querySelector('[data-total="month"]').textContent = `$${month}`;
+      pay.querySelector('[data-total="three"]').textContent = `$${month * 36}`;
+      pay.querySelector('[data-total="kinds"]').textContent = `${switches} / ${picked.length - switches}`;
+    };
+    pay.onchange = draw;
+    draw();
+  }
   quiz($app.querySelector("#quiz"), matchSections(l), l.n);
   if (l.drill) quiz($app.querySelector("#drill"), drillSections(l), `${l.n}-drill`);
   if (l.transform) quiz($app.querySelector("#transform"), transformSections(l), `${l.n}-transform`);

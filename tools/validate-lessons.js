@@ -23,7 +23,7 @@ for (const file of fs.readdirSync(path.join(root, "data/lessons")).filter((f) =>
   Object.assign(bodies, content);
 }
 
-const GATES = ["warmup", "reading", "story", "listen", "rules", "drill", "transform", "words", "quiz", "speak"];
+const GATES = ["warmup", "reading", "story", "listen", "pay", "rules", "drill", "transform", "words", "quiz", "speak"];
 const seen = new Set();
 
 for (const stub of INDEX) {
@@ -61,6 +61,12 @@ for (const stub of INDEX) {
     if (!fs.existsSync(path.join(root, photo.img))) problems.push(`${tag}: missing story image ${photo.img}`);
   }
   if (full.listen?.audio && !fs.existsSync(path.join(root, full.listen.audio))) problems.push(`${tag}: missing audio ${full.listen.audio}`);
+  for (const item of full.pay?.items || []) {
+    const [name, price, kind] = item;
+    if (!Array.isArray(item) || item.length !== 4) problems.push(`${tag}: pay item is not [name, price, kind, note]: ${name}`);
+    if (typeof price !== "number" || price <= 0) problems.push(`${tag}: pay item price must be a positive number: ${name}`);
+    if (kind !== "switch" && kind !== "service") problems.push(`${tag}: pay item kind must be "switch" or "service": ${name}`);
+  }
 
   for (const [label, items] of [["drill", full.drill], ["transform", full.transform]]) {
     for (const item of items || []) {

@@ -1,0 +1,196 @@
+/* Wanderwords theme: vault — the money bin (lesson 9)
+   Loaded after style.css; activated by body.vault.
+   A bank vault drawn as a banknote: deep green engraving, cream paper, brass rules, gold coins.
+   Every animation is finite; the engraving lines live on one fixed layer so scrolling never repaints them. */
+body.vault {
+  --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --body: "Inter", system-ui, -apple-system, sans-serif;
+  --mono: "Space Mono", ui-monospace, Menlo, monospace;
+  --paper: #f7f0df; --paper2: #efe4cb; --ink: #16130b; --muted: #5c5340; --line: #cbb98f;
+  --night: #08241b; --deep: #0c2f22; --dusk: #13402f;
+  --gold: #e9b83f; --brass: #b78a24; --coin: #f5cf6b; --green: #0f3b2c; --red: #a8321f;
+  --ok: #1c7a4d; --bad: #a8321f; --coral: #a8321f; --coral-ink: #a8321f; --sun: #e9b83f;
+  background: #08241b;
+  color: var(--ink);
+  position: relative;
+}
+
+/* Background: one fixed engraving layer (guilloche lines), no transforms. */
+.vault::before {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    repeating-radial-gradient(circle at 12% 18%, #f5cf6b10 0 1px, transparent 1px 9px),
+    repeating-radial-gradient(circle at 88% 82%, #f5cf6b0d 0 1px, transparent 1px 11px),
+    linear-gradient(180deg, #08241b 0, #0c2f22 40vh, #123a2b 100%);
+}
+/* The vault door: a static brass ring in the corner. */
+.vault::after {
+  content: ""; position: fixed; right: -180px; top: 8vh; width: 420px; height: 420px; border-radius: 50%;
+  z-index: 0; pointer-events: none; opacity: .5;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 46%, #e9b83f22 46% 48%, transparent 48% 58%, #e9b83f18 58% 60%, transparent 60%),
+    radial-gradient(circle at 50% 50%, #13402f 0 44%, transparent 45%);
+  box-shadow: inset 0 0 0 1px #e9b83f1a;
+}
+.vault header, .vault main { position: relative; z-index: 1; }
+html:has(body.vault) { background: #08241b; }
+
+/* Header: brass plate */
+.vault header {
+  background: linear-gradient(180deg, #08241bee, #0b2a1fee);
+  border-bottom: 2px solid #b78a2466;
+  box-shadow: 0 1px 0 #f5cf6b33, 0 10px 26px #04140e99;
+}
+.vault .logo { color: #f7f0df; }
+.vault .logo-mark {
+  background: radial-gradient(circle at 35% 30%, #f9dd94, #e9b83f 55%, #b78a24);
+  color: #4a3405; border: 1px solid #f9dd9488; border-radius: 50%; transform: none;
+  box-shadow: 0 1px 0 #fff6cc88, 0 2px 10px #00000055;
+}
+.vault .board span { background: #061a13; color: var(--gold); box-shadow: inset 0 0 0 1px #b78a2444; }
+.vault .board .board-k { color: #8fae9a; }
+
+/* Type: condensed posters on cream */
+.vault h1, .vault h2, .vault h3 { letter-spacing: .02em; }
+.vault main > h2 { font-family: var(--display); font-weight: 400; color: #f7f0df; font-size: 1.7rem; letter-spacing: .06em; }
+.vault .kicker { color: var(--gold); }
+.vault h1.page {
+  font-family: var(--display); font-weight: 400; color: #f7f0df; font-size: clamp(2.3rem, 6vw, 3.6rem);
+  letter-spacing: .03em; text-transform: uppercase; text-shadow: 0 2px 0 #04140e, 0 0 24px #e9b83f22;
+}
+.vault h3.group { font-family: var(--mono); color: #e9c777; font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; }
+/* Inside a cream gate the gold heading would be 1.5:1; use the printed brass instead. */
+.vault .gate-body h3.group { color: #8a6412; }
+
+/* Buttons: brass tokens */
+.vault :is(button, .btn) {
+  border-radius: 6px; border: 1px solid #7a5a10;
+  background: linear-gradient(180deg, #f7d97f, #e9b83f 55%, #c9971f);
+  color: #2b1e02; font-family: var(--mono); font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  box-shadow: 0 1px 0 #fff6ccaa inset, 0 6px 16px #04140e66;
+}
+.vault :is(button, .btn).ghost { background: #ffffff0d; color: #f7f0df; border-color: #e9b83f66; box-shadow: none; }
+/* Ghost buttons that sit on cream paper need ink, not cream (contrast 1.06 otherwise). */
+.vault .box button.ghost, .vault .passport button.ghost { background: #efe4cb; color: #16130b; border-color: #b78a24; }
+.vault :is(button, .btn):hover { transform: translateY(-1px); box-shadow: 0 1px 0 #fff6ccaa inset, 0 10px 22px #04140e88; }
+.vault :is(a, button, .tag-card, .phase, .pay-item):focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* Ticket: a cheque */
+.vault .ticket { border-radius: 4px; overflow: hidden; box-shadow: 0 18px 44px #04140eaa, 0 0 0 1px #b78a2444; border: 1px solid #b78a2466; }
+.vault .ticket-main { background: linear-gradient(180deg, #fbf6ea, #f2e8d2); position: relative; }
+.vault .ticket-main::before { height: 6px; background: repeating-linear-gradient(90deg, #b78a24 0 18px, #e9b83f 18px 36px); }
+.vault .ticket-main::after {
+  content: ""; position: absolute; right: -34px; top: -34px; width: 120px; height: 120px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fbe4a4, #e9b83f 58%, #b78a24 100%);
+  border: 2px dashed #8a6412; opacity: .55;
+  animation: vlt-coin 1.2s cubic-bezier(.2,.9,.25,1) 1 both;
+}
+@keyframes vlt-coin { from { transform: translateY(-90px) rotate(-25deg); } to { transform: translateY(0) rotate(0); } }
+.vault .ticket h1 {
+  font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: .03em;
+  color: #16130b; font-size: clamp(2rem, 5.4vw, 3.2rem); line-height: .95;
+}
+.vault .ticket p { color: #4a4230; }
+.vault .ticket-main .pass-top { font-family: var(--mono); color: #7a6a45; letter-spacing: .18em; }
+.vault .ticket-route small { font-family: var(--mono); color: #7a6a45; }
+.vault .ticket-route b { font-family: var(--display); font-weight: 400; font-size: 1.5rem; color: #8a6412; }
+.vault .pass-line { color: #b78a24; }
+.vault .ticket-stub { background: linear-gradient(180deg, #0c2f22, #08241b); border-left: 2px dashed #b78a2466; }
+.vault .ticket-stub b { font-family: var(--mono); color: var(--gold); }
+.vault .ticket-stub small { color: #8fae9a; }
+
+/* Gates: ledger entries */
+.vault .gate::before { border-left: 2px dashed #e9b83f33; }
+.vault .gate-no { border-radius: 4px; background: #061a13; color: var(--gold); border: 1px solid #b78a2477; font-family: var(--mono); box-shadow: 0 0 0 3px #061a13; }
+.vault .gate-no b { font-family: var(--display); font-weight: 400; font-size: 1.3rem; }
+.vault .gate-body {
+  border: 1px solid #cbb98f; border-radius: 4px;
+  background: linear-gradient(180deg, #fbf6ea, #f2e8d2);
+  box-shadow: 0 14px 34px #04140e88, inset 0 0 0 4px #ffffff66;
+}
+.vault .gate-body > h2 { font-family: var(--display); font-weight: 400; text-transform: uppercase; color: #16130b; letter-spacing: .05em; font-size: 1.6rem; }
+.vault .gate-body > .lead { color: #5c5340; }
+
+/* Postcards: banknote plates */
+.vault main > .postcards { background: #061a1366; border: 1px solid #b78a2433; border-radius: 4px; }
+.vault .postcard { background: #f7f0df; border: 1px solid #cbb98f; border-radius: 4px; box-shadow: 0 12px 28px #04140eaa; }
+/* Banknote plates sit square: no tilt on cards or stamps (the base design rotates ±2deg). */
+.vault .postcard, .vault .postcard:nth-child(odd), .vault .postcard:nth-child(even) { transform: none; }
+.vault .pc-stamp, .vault .stamp { transform: none; }
+.vault .postcard:hover { transform: translateY(-3px); box-shadow: 0 16px 32px #04140ecc; border-color: #b78a24; }
+.vault .pc-img { height: 175px; border-radius: 2px; border: 1px solid #cbb98f; background: #efe4cb; }
+.vault .pc-img img { object-fit: cover; filter: saturate(.95) contrast(1.02); }
+.vault .postcard figcaption { font-family: var(--mono); font-size: .8rem; color: #3f3828; }
+.vault .pc-hand { font-family: var(--mono); color: #8a6412; font-size: .75rem; letter-spacing: .16em; }
+.vault .pc-stamp { background: #08241b; color: var(--gold); border: 1px solid #b78a2477; border-radius: 4px; }
+.vault .pc-zoom::after { background: #a8321fcc; border: 1px solid #ffffff66; }
+
+/* Words */
+.vault .tag-card { background: #f7f0df; border: 1px solid #cbb98f; border-left: 4px solid var(--brass); border-radius: 3px; clip-path: none; padding-top: 22px; }
+.vault .tag-card:hover { transform: translateY(-2px); box-shadow: 0 10px 20px #04140e66; }
+.vault .tag-card.open { background: #fdf9ef; border-left-color: #1c7a4d; }
+.vault .tag-hole { background: #efe4cb; border: 1px solid #b78a24; width: 11px; height: 11px; margin-left: -5.5px; }
+.vault .tag-w { font-family: var(--display); font-weight: 400; font-size: 1.25rem; letter-spacing: .03em; color: #16130b; }
+.vault .tag-e { font-family: var(--mono); font-style: normal; font-size: .76rem; color: #7a6a45; }
+.vault .tag-m { border-top: 1px dashed #cbb98f; }
+.vault .tag-m .tap { font-family: var(--mono); color: #a8321f; }
+.vault .tag-card.open .tag-m { color: #1c7a4d; }
+
+/* Rules */
+.vault .rule { background: #fbf6ea; border: 1px solid #cbb98f; border-left: 5px solid var(--brass); border-radius: 3px; }
+.vault .rule h3 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 1.35rem; color: #16130b; letter-spacing: .04em; }
+.vault .rule .form { background: #08241b; color: var(--coin); border: 1px solid #b78a24; border-radius: 3px; font-family: var(--mono); }
+.vault .rule p { color: #3f3828; }
+.vault .rule ul { color: #5c5340; }
+
+/* Reading: the printed article */
+.vault .reading { background: #fbf6ea; border: 1px solid #cbb98f; border-top: 6px double #8a6412; border-radius: 3px; padding: 22px 26px; box-shadow: 0 14px 34px #04140e88; }
+.vault .reading h3 { font-family: var(--display); font-weight: 400; font-size: 1.9rem; text-transform: uppercase; color: #16130b; letter-spacing: .03em; }
+.vault .reading p { color: #2c2718; }
+
+/* Money bin: a cash register */
+.vault .pay { background: #fbf6ea; border: 1px solid #cbb98f; border-top: 6px double #8a6412; border-radius: 3px; }
+.vault .pay h3 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 1.6rem; letter-spacing: .04em; }
+.vault .pay-lead { color: #5c5340; }
+.vault .pay-item { background: #fdf9ef; border: 1px solid #cbb98f; border-radius: 3px; }
+.vault .pay-item:hover { border-color: #8a6412; }
+.vault .pay-item:has(input:checked) { background: #f6ebc9; border-color: #8a6412; box-shadow: inset 0 0 0 1px #e9b83f; }
+.vault .pay-item input { accent-color: #1c7a4d; }
+.vault .pay-price { color: #16130b; }
+.vault .pay-kind { border-color: #b78a24; color: #8a6412; background: #f7f0df; }
+.vault .pay-kind.service { color: #1c7a4d; border-color: #1c7a4d; background: #eaf3ea; }
+.vault .pay-total { border-top: 2px dashed #b78a24; }
+.vault .pay-total small { color: #7a6a45; }
+.vault .pay-total b { font-family: var(--display); font-weight: 400; font-size: 1.9rem; color: #16130b; letter-spacing: .03em; }
+
+/* Quiz */
+.vault .quiz.passport { background: #fbf6ea; border: 1px solid #cbb98f; border-radius: 3px; }
+.vault .quiz .q { border-bottom: 1px dashed #cbb98f; }
+.vault .quiz select { background: #fdf9ef; color: var(--ink); border: 1px solid #cbb98f; border-radius: 3px; font-family: var(--mono); }
+.vault .q.ok .stamp { color: var(--ok); border-color: var(--ok); }
+.vault .q.bad .stamp { color: var(--bad); border-color: var(--bad); }
+.vault .score { font-family: var(--display); color: #8a6412; font-size: 1.3rem; }
+
+/* Questions, phrases, boxes */
+.vault .bubble { background: #fbf6ea; border: 1px solid #cbb98f; border-left: 4px solid #8a6412; border-radius: 3px; color: var(--ink); }
+.vault .bubble b { background: #08241b; color: var(--gold); border-radius: 3px; font-family: var(--mono); }
+.vault .followups em { background: #f2e8d2; color: #5c5340; border: 1px solid #cbb98f; border-radius: 3px; font-family: var(--mono); font-size: .8rem; }
+.vault .phrase { background: #f7f0df; color: #16130b; border: 1px solid #cbb98f; border-left: 4px solid #a8321f; border-radius: 3px; }
+.vault .box { background: #fbf6ea; border: 1px solid #cbb98f; border-radius: 3px; }
+.vault .box b { color: #8a6412; }
+.vault textarea { background: repeating-linear-gradient(180deg, #fdf9ef 0 29px, #d9caa6 29px 30px) 0 6px / 100% 30px local, #fdf9ef; color: var(--ink); border: 1px solid #cbb98f; border-radius: 3px; font-family: var(--mono); }
+.vault .task.checked span { color: #7a6a45; }
+
+/* Teacher */
+.vault .timer { background: #fbf6ea; border: 1px solid #cbb98f; border-top: 6px double #8a6412; border-radius: 3px; }
+.vault .timer .clock { font-family: var(--mono); color: #8a6412; }
+.vault .timer .pname { font-family: var(--mono); color: #16130b; }
+.vault .timer .plane { color: #b78a24; }
+.vault .bar span.past { background: #b78a24; }
+.vault .bar span.cur { background: #a8321f; }
+.vault .phase { background: #fbf6ea; border: 1px solid #cbb98f; border-left: 5px solid #cbb98f; border-radius: 3px; }
+.vault .phase h3 { font-family: var(--body); font-weight: 700; color: #16130b; }
+.vault .phase h3 small { font-family: var(--mono); color: #8a6412; }
+.vault .phase.cur { border-left-color: #a8321f; box-shadow: 0 0 0 1px #a8321f55; }
+.vault .phase.past { border-left-color: #b78a24; }
+.vault .phase .stu { color: #5c5340; border-top: 1px dashed #cbb98f; }
