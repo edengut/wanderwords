@@ -1,0 +1,140 @@
+/* Wanderwords theme: apollo — Mission Control (lesson 10)
+   Loaded after style.css; activated by body.apollo.
+   A dark flight-control room: CRT panels, telemetry grid, green data, amber warnings.
+   Every animation is finite; the grid lives on one fixed layer so scrolling never repaints it. */
+body.apollo {
+  --display: "Chakra Petch", "Arial Narrow", Impact, sans-serif;
+  --body: "Inter", system-ui, -apple-system, sans-serif;
+  --mono: "Space Mono", ui-monospace, Menlo, monospace;
+  --paper: #101d27; --paper2: #0c1720; --ink: #dbe7ef; --muted: #93a8b8; --line: #263845;
+  --night: #05090d; --deep: #081119; --dusk: #0c1a24;
+  --green: #4fd68f; --amber: #ffb347; --red: #ff6b57; --cyan: #74d3ea;
+  --ok: #4fd68f; --bad: #ff6b57; --coral: #ffb347; --coral-ink: #ffb347; --sun: #ffb347; --gold: #ffb347;
+  background: #05090d;
+  color: var(--ink);
+  position: relative;
+}
+/* Background: fixed grid layer, no transforms. */
+.apollo::before {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    linear-gradient(#4fd68f0d 1px, transparent 1px) 0 0 / 100% 34px,
+    linear-gradient(90deg, #4fd68f0d 1px, transparent 1px) 0 0 / 34px 100%,
+    radial-gradient(ellipse at 50% -10%, #16394a 0, transparent 55%),
+    linear-gradient(180deg, #05090d 0, #081119 45vh, #0b1720 100%);
+}
+.apollo header, .apollo main { position: relative; z-index: 1; }
+html:has(body.apollo) { background: #05090d; }
+
+/* Header: a control-room bar */
+.apollo header { background: #05090df2; border-bottom: 1px solid #4fd68f33; box-shadow: 0 8px 24px #0009; }
+.apollo .logo { color: #dbe7ef; }
+.apollo .logo-mark { background: #0c1a24; color: var(--green); border: 1px solid #4fd68f66; box-shadow: 0 0 0 3px #4fd68f14; }
+.apollo .board span { background: #0a141b; color: var(--green); box-shadow: inset 0 0 0 1px #4fd68f33; }
+.apollo .board .board-k { color: #6f8798; }
+
+/* Type */
+.apollo main > h2 { font-family: var(--display); font-weight: 600; color: #dbe7ef; letter-spacing: .08em; text-transform: uppercase; font-size: 1.3rem; }
+.apollo .kicker { color: var(--green); }
+.apollo h1.page { font-family: var(--display); font-weight: 700; color: #eaf3f8; letter-spacing: .04em; text-transform: uppercase; }
+.apollo h3.group { font-family: var(--mono); color: var(--green); font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; }
+
+/* Buttons */
+.apollo :is(button, .btn) { border-radius: 3px; border: 1px solid #4fd68f66; background: #11242e; color: var(--green); font-family: var(--mono); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; box-shadow: none; }
+.apollo :is(button, .btn).ghost { background: transparent; color: #b9ccd8; border-color: #33505f; }
+.apollo :is(button, .btn):hover { transform: none; border-color: var(--green); color: #dffcec; box-shadow: 0 0 0 3px #4fd68f1f; }
+.apollo :is(a, button, .tag-card, .phase, .q):focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+
+/* Ticket: a mission badge */
+.apollo .ticket { border-radius: 4px; overflow: hidden; border: 1px solid #263845; box-shadow: 0 18px 44px #000b; }
+.apollo .ticket-main { background: linear-gradient(180deg, #0e1c26, #0a141c); }
+.apollo .ticket-main::before { height: 4px; background: repeating-linear-gradient(90deg, #4fd68f 0 14px, transparent 14px 20px); }
+.apollo .ticket h1 { font-family: var(--display); font-weight: 700; color: #eaf3f8; text-transform: uppercase; letter-spacing: .03em; }
+.apollo .ticket p { color: #b9ccd8; }
+.apollo .ticket-main .pass-top { font-family: var(--mono); color: #6f8798; letter-spacing: .16em; }
+.apollo .ticket-route small { font-family: var(--mono); color: #6f8798; }
+.apollo .ticket-route b { font-family: var(--display); color: var(--green); }
+.apollo .pass-line { color: var(--green); }
+.apollo .ticket-stub { background: #081119; border-left: 1px dashed #33505f; }
+.apollo .ticket-stub b { font-family: var(--mono); color: var(--green); }
+.apollo .ticket-stub small { color: #6f8798; }
+
+/* Gates */
+.apollo .gate::before { border-left: 1px dashed #4fd68f33; }
+.apollo .gate-no { border-radius: 3px; background: #0a141b; color: var(--green); border: 1px solid #4fd68f55; font-family: var(--mono); box-shadow: 0 0 0 4px #05090d; }
+.apollo .gate-no b { font-family: var(--display); font-weight: 700; }
+.apollo .gate-body { border: 1px solid #263845; border-radius: 4px; background: linear-gradient(180deg, #0e1c26, #0a141c); box-shadow: 0 14px 34px #000a; color: var(--ink); }
+.apollo .gate-body > h2 { font-family: var(--display); font-weight: 600; color: #eaf3f8; text-transform: uppercase; letter-spacing: .05em; }
+.apollo .gate-body > .lead, .apollo .muted { color: var(--muted); }
+
+/* Postcards: telemetry frames */
+.apollo main > .postcards { background: #00000033; border: 1px solid #263845; border-radius: 4px; }
+.apollo .postcard { background: #0d1a23; border: 1px solid #263845; border-radius: 3px; box-shadow: 0 10px 26px #000a; }
+.apollo .postcard, .apollo .postcard:nth-child(odd), .apollo .postcard:nth-child(even) { transform: none; }
+.apollo .postcard:hover { transform: translateY(-2px); border-color: #4fd68f66; }
+.apollo .pc-img { height: 175px; border-radius: 2px; border: 1px solid #263845; background: #05090d; }
+.apollo .pc-img img { object-fit: cover; filter: saturate(.9) contrast(1.05) brightness(.96); }
+.apollo .postcard figcaption { font-family: var(--mono); font-size: .78rem; color: #a9bfcd; }
+.apollo .pc-hand { font-family: var(--mono); color: var(--green); font-size: .78rem; letter-spacing: .14em; }
+.apollo .pc-stamp { background: #0a141b; color: var(--green); border: 1px solid #4fd68f55; border-radius: 3px; transform: none; }
+
+/* Words */
+.apollo .tag-card { background: #0d1a23; border: 1px solid #263845; border-left: 3px solid var(--green); border-radius: 3px; }
+.apollo .tag-card:hover { transform: none; border-color: #4fd68f66; }
+.apollo .tag-card.open { background: #0f2430; border-left-color: var(--amber); }
+.apollo .tag-hole { background: #05090d; border: 1px solid #33505f; }
+.apollo .tag-w { font-family: var(--display); font-weight: 600; color: #eaf3f8; }
+.apollo .tag-e { font-family: var(--mono); font-style: normal; color: #8ba1b1; }
+.apollo .tag-m { border-top: 1px dashed #263845; }
+.apollo .tag-m .tap { font-family: var(--mono); color: var(--amber); }
+.apollo .tag-card.open .tag-m { color: var(--green); }
+
+/* Rules */
+.apollo .rule { background: #0d1a23; border: 1px solid #263845; border-left: 3px solid var(--green); border-radius: 3px; }
+.apollo .rule h3 { font-family: var(--display); font-weight: 600; color: #eaf3f8; text-transform: uppercase; }
+.apollo .rule .form { background: #05090d; color: var(--green); border: 1px solid #263845; border-radius: 3px; font-family: var(--mono); }
+.apollo .rule p, .apollo .rule ul { color: #b9ccd8; }
+
+/* Reading: a mission transcript */
+.apollo .reading { background: #0b1620; border: 1px solid #263845; border-top: 3px solid var(--green); border-radius: 3px; padding: 22px 26px; box-shadow: 0 14px 32px #000a; }
+.apollo .reading h3 { font-family: var(--display); font-weight: 700; color: #eaf3f8; text-transform: uppercase; letter-spacing: .03em; }
+.apollo .reading p { color: #c7d7e2; }
+
+/* Listening */
+.apollo .listen { background: #0b1620; border: 1px solid #263845; border-radius: 3px; padding: 16px; }
+.apollo .listen-meta { color: var(--muted); font-family: var(--mono); font-size: .8rem; }
+.apollo .listen-script summary { color: var(--green); font-family: var(--mono); font-size: .8rem; cursor: pointer; }
+
+/* Quiz, drill, transform, edit */
+.apollo .quiz.passport { background: #0b1620; border: 1px solid #263845; border-radius: 3px; }
+.apollo .quiz .q { border-bottom: 1px dashed #263845; color: #c7d7e2; }
+.apollo .quiz .q b { color: #eaf3f8; }
+.apollo .quiz select { background: #0d1a23; color: var(--ink); border: 1px solid #33505f; border-radius: 3px; font-family: var(--mono); }
+.apollo .q.ok .stamp { color: var(--ok); border-color: var(--ok); }
+.apollo .q.bad .stamp { color: var(--bad); border-color: var(--bad); }
+.apollo .score { font-family: var(--display); color: var(--green); }
+
+/* Questions, phrases, boxes */
+.apollo .bubble { background: #0d1a23; border: 1px solid #263845; border-left: 3px solid var(--green); border-radius: 3px; color: #c7d7e2; }
+.apollo .bubble b { background: #05090d; color: var(--green); border-radius: 2px; font-family: var(--mono); }
+.apollo .followups em { background: #0d1a23; color: #a9bfcd; border: 1px solid #263845; border-radius: 3px; font-family: var(--mono); font-size: .78rem; }
+.apollo .phrase { background: #0d1a23; color: #dbe7ef; border: 1px solid #263845; border-left: 3px solid var(--amber); border-radius: 3px; font-family: var(--mono); font-size: .9rem; }
+.apollo .box { background: #0b1620; border: 1px solid #263845; border-radius: 3px; color: #c7d7e2; }
+.apollo .box b { color: var(--amber); }
+.apollo .box code { color: var(--green); }
+.apollo textarea { background: #0a141b; color: var(--ink); border: 1px solid #33505f; border-radius: 3px; font-family: var(--mono); }
+.apollo .task.checked span { color: #6f8798; }
+.apollo .card, .apollo .flash { background: #0d1a23; color: #dbe7ef; border-color: #263845; }
+
+/* Teacher */
+.apollo .timer { background: #0b1620; border: 1px solid #263845; border-top: 3px solid var(--green); border-radius: 3px; }
+.apollo .timer .clock { font-family: var(--mono); color: var(--green); }
+.apollo .timer .pname { font-family: var(--mono); color: #eaf3f8; }
+.apollo .bar span.past { background: #2c6b52; }
+.apollo .bar span.cur { background: var(--amber); }
+.apollo .phase { background: #0b1620; border: 1px solid #263845; border-left: 3px solid #263845; border-radius: 3px; color: #c7d7e2; }
+.apollo .phase h3 { font-family: var(--body); font-weight: 700; color: #eaf3f8; }
+.apollo .phase h3 small { font-family: var(--mono); color: var(--green); }
+.apollo .phase.cur { border-left-color: var(--amber); box-shadow: 0 0 0 1px #ffb34755; }
+.apollo .phase.past { border-left-color: #2c6b52; }
+.apollo .phase .stu { color: var(--muted); border-top: 1px dashed #263845; }

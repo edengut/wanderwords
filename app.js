@@ -36,6 +36,7 @@ const THEME_FONTS = {
   seismic: "family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600",
   vice: "family=Audiowide&family=JetBrains+Mono:wght@400;700",
   vault: "family=Bebas+Neue",
+  apollo: "family=Chakra+Petch:wght@500;600;700",
 };
 const loadedFonts = new Set();
 function loadThemeFonts(name) {
@@ -262,7 +263,7 @@ function quiz(root, sections, key) {
   root.innerHTML = `<div class="quiz passport">
     ${sections.map((g) => (g.name ? `<h3 class="group">${esc(g.name)}</h3>` : "") + g.items.map(([w, m, opts]) => `
         <div class="q" data-ans="${esc(m)}"><span>${++n}. <b>${esc(w)}</b></span>
-          <select aria-label="Answer ${n}"><option value="">— choose —</option>${opts.map((o) => `<option>${esc(o)}</option>`).join("")}</select><i class="stamp"></i></div>`).join("")).join("")}
+          <select aria-label="Answer ${n}: ${esc(w)}"><option value="">— choose —</option>${opts.map((o) => `<option>${esc(o)}</option>`).join("")}</select><i class="stamp"></i></div>`).join("")).join("")}
     <div class="row" style="margin-top:12px"><button data-act="check">🛂 Stamp my passport</button><button class="ghost" data-act="retry">Try again</button><span class="score"></span></div>
   </div>`;
   root.querySelector('[data-act="check"]').onclick = () => {
@@ -333,6 +334,7 @@ function renderTeacherLesson(l) {
     ${l.pay ? `<h2>Money bin — switch or service?</h2>${payKey(l)}` : ""}
     ${l.drill ? `<h2>Gap-fill answers</h2>${answerKey(l.drill)}` : ""}
     ${l.transform ? `<h2>Transformation answers</h2>${answerKey(l.transform)}` : ""}
+    ${l.edit ? `<h2>Report corrections</h2><p class="muted">${esc(l.edit.note)}</p>${answerKey(l.edit.lines)}` : ""}
     <h2>Words (${wordsOf(l).length})</h2>${vocabHtml(l, false)}
     <h2>Questions</h2>${questionsHtml(l)}
     <h2>Useful phrases</h2>${phrasesHtml(l)}
@@ -424,6 +426,7 @@ function renderStudentLesson(l) {
     [...g("words", "Pack your words", "Read the example on each luggage tag, guess the meaning, then tap the tag to check."), vocabHtml(l, true)],
     l.drill && [...g("drill", "Fill the gaps", "Choose the right form for each sentence. Every right answer gets a stamp."), '<div id="drill"></div>'],
     l.transform && [...g("transform", "Rewrite it", "Same meaning, new shape. Choose the rewrite that keeps the meaning."), '<div id="transform"></div>'],
+    l.edit && [...g("edit", "Correct the report", "Every sentence describes the plan as if it were still going to happen. Choose the correction."), `<p class="muted">${esc(l.edit.note)}</p><div id="edit"></div>`],
     [...g("quiz", "Passport control", "Match each word to its meaning. Every right answer gets a stamp."), '<div id="quiz"></div>'],
     [...g("speak", "Tell me about a trip", "Answer out loud. Use at least 5 new words and talk for 30–60 seconds."), questionsHtml(l)],
     [l.labels?.phrases || "Souvenir phrases", "Take these home and use them when you speak.", phrasesHtml(l)],
@@ -477,6 +480,7 @@ function renderStudentLesson(l) {
   quiz($app.querySelector("#quiz"), matchSections(l), l.n);
   if (l.drill) quiz($app.querySelector("#drill"), drillSections(l), `${l.n}-drill`);
   if (l.transform) quiz($app.querySelector("#transform"), transformSections(l), `${l.n}-transform`);
+  if (l.edit) quiz($app.querySelector("#edit"), [{ items: l.edit.lines.map(([q, opts, a]) => [q, a, shuffle(opts)]) }], `${l.n}-edit`);
   const review = LESSONS.filter((x) => x.n < l.n).flatMap(cardsFor).filter((x) => studied(x) && isDue(x)).slice(0, 10);
   flashcards($app.querySelector("#cards"), [...cardsFor(l), ...review]);
 }

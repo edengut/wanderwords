@@ -783,5 +783,83 @@ window.LESSONS = [
       phrases: "🗣️ Negotiation phrases"
     },
     phaseCount: 8
+  },
+  {
+    n: 10,
+    title: "Not quite as planned",
+    theme: "apollo",
+    icon: "🛰️",
+    from: "B2",
+    to: "C1",
+    groups: [
+      {
+        name: "The mission",
+        words: [
+          ["mission", "a planned job or journey, especially into space", "The mission was supposed to last ten days."],
+          ["countdown", "the counting down before a rocket leaves the ground", "The countdown stopped with nine seconds left."],
+          ["liftoff", "the moment a rocket leaves the ground", "At liftoff, the plan was still perfect."],
+          [
+            "trajectory",
+            "the path an object follows through space",
+            "Leaving the free return path put them on a different trajectory."
+          ],
+          ["abort", "to stop a mission before it finishes", "Mission Control had to abort the landing."],
+          ["splashdown", "a landing in the sea", "The splashdown was six and a half kilometres from the ship."]
+        ]
+      },
+      {
+        name: "When the plan breaks",
+        words: [
+          ["grounded", "not allowed to fly", "Mattingly was grounded two days before launch."],
+          ["backup", "an extra person or system ready if the first one fails", "A member of the backup crew replaced him."],
+          [
+            "workaround",
+            "a solution that gets around a problem instead of fixing it",
+            "The mailbox was a workaround, not a repair."
+          ],
+          ["scrub", "to cancel a launch at short notice", "A launch can be scrubbed for weather, or for a single bad sensor."],
+          [
+            "lifeboat",
+            "a craft used to escape a disaster and survive",
+            "The lunar module became a lifeboat for three men."
+          ],
+          [
+            "near miss",
+            "a disaster that almost happened",
+            "Four minutes of silence made the reentry feel like a near miss."
+          ]
+        ]
+      },
+      {
+        name: "Word families: build the whole set",
+        words: [
+          [
+            "expectation",
+            "expect (v) → expectation (n) → expected (adj) → unexpectedly (adv)",
+            "The plan matched everyone's expectation until 55 hours."
+          ],
+          [
+            "survival",
+            "survive (v) → survival (n) → survivor (n) → surviving (adj)",
+            "The crew's survival depended on a machine built for two."
+          ],
+          [
+            "improvisation",
+            "improvise (v) → improvisation (n) → improvised (adj)",
+            "The improvised filter was made from plastic and tape."
+          ],
+          [
+            "recovery",
+            "recover (v) → recovery (n) → recovered (adj) → recoverable (adj)",
+            "The recovery ship reached the capsule within an hour."
+          ]
+        ]
+      }
+    ],
+    labels: {
+      cards: "🛰️ Flight cards",
+      phrases: "🗣️ Handover phrases"
+    },
+    phaseCount: 8
   }
 ];

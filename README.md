@@ -1,6 +1,6 @@
 # Wanderwords: English journeys (B1 → C1)
 
-A static web app for 50-minute private English lessons: eight lessons so far, each with its own look, built around real events, real photographs and one student.
+A static web app for 50-minute private English lessons: ten lessons so far, each with its own look, built around real events, real photographs and one student.
 
 - **Teacher** (password): 50-minute plan with a phase timer, teacher notes per stage, answer keys, the listening script, a flight log and a "lesson done" tick.
 - **Student:** photo warm-ups, new words (guess, then tap for the meaning), reading, listening, a live subscription price menu, grammar cards, gap-fill, key-word transformations, a matching quiz with a score, speaking questions, useful phrases, tasks and spaced-repetition flashcards.
@@ -37,7 +37,7 @@ All paths are relative, so it works from any repo name. Anyone with the link can
 - **Add a lesson:** one object in `data/index.js` (menu + words) and one body file `data/lessons/l<N>.js`. Phases must total 50 minutes. Every word in `groups` reaches the practice page (`#/cards`) and the flashcard deck automatically.
 - **Add a theme:** one file `themes/<name>.css` + one `<link>` in `index.html` + a `THEME_FONTS` entry in `app.js` if it needs new fonts. Every rule is scoped to `body.<name>`, so themes cannot leak into each other.
 - **Add photos:** put the file in `img/`, then `img: "img/…"` on a `warmup` item. Tapping it opens a full-screen viewer. Keep images public-domain or CC0 (sources are listed in `img/CREDITS.md`) and under ~250 KB.
-- **Add a task type:** one render function in `app.js` + one entry in the `gates` list of `renderStudentLesson` (+ its answer key on the teacher page); that is all `transform`, `listen` and `pay` needed.
+- **Add a task type:** one render function in `app.js` + one entry in the `gates` list of `renderStudentLesson` (+ its answer key on the teacher page); that is all `transform`, `listen`, `pay` and `edit` needed.
 - **Password:** `TEACHER_PASS` in `app.js` is `btoa("your password")` in lowercase (login ignores case). Run `btoa("newpass")` in the browser console to get a new value.
 
 ## Checks before pushing

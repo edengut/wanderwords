@@ -23,7 +23,7 @@ for (const file of fs.readdirSync(path.join(root, "data/lessons")).filter((f) =>
   Object.assign(bodies, content);
 }
 
-const GATES = ["warmup", "reading", "story", "listen", "pay", "rules", "drill", "transform", "words", "quiz", "speak"];
+const GATES = ["warmup", "reading", "story", "listen", "pay", "rules", "drill", "transform", "edit", "words", "quiz", "speak"];
 const seen = new Set();
 
 for (const stub of INDEX) {
@@ -68,7 +68,7 @@ for (const stub of INDEX) {
     if (kind !== "switch" && kind !== "service") problems.push(`${tag}: pay item kind must be "switch" or "service": ${name}`);
   }
 
-  for (const [label, items] of [["drill", full.drill], ["transform", full.transform]]) {
+  for (const [label, items] of [["drill", full.drill], ["transform", full.transform], ["edit", full.edit?.lines]]) {
     for (const item of items || []) {
       const [q, options, answer] = item;
       if (!Array.isArray(options) || !options.includes(answer)) problems.push(`${tag}: ${label} answer not among options: ${q}`);

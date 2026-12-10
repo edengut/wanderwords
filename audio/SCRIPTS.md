@@ -52,3 +52,26 @@ listen: { audio: "audio/l8-interview.m4a", seconds: 65, script: [...], questions
 ```
 
 With no audio file the gate says "Your teacher reads this aloud" — so the lesson works either way.
+
+---
+
+## Lesson 10 — "Not quite as planned"
+
+**File name:** `l10-backroom.m4a` · **Target length:** 70–80 seconds · **Voice:** first person, a mission controller years later. Quiet, precise, a little tired. Not dramatic.
+
+**Say the awkward words normally:** console = "CON-sole". Checklist = the word. Margin = the word. Do not spell anything out.
+
+### Script
+
+I was on the console when it went. // Not the flight director — I was one of the people in the back room, watching the numbers. ///
+
+And the first thing I want you to understand is this: nobody in that room was surprised that a tank could explode. // We had plans for a tank. // We had plans for a fire, for a failed engine, for a crew member who gets sick. // What we did not have was a plan for two tanks, no power, and three men a long way past the Moon. ///
+
+The landing was gone in about two minutes, and nobody argued about it. // That is the part people find strange. // There was no meeting about whether to land. // The meeting was about what we would do instead. // Twelve minutes after the explosion we were already writing the next checklist. ///
+
+We were supposed to have three days of margin. // We had, in the end, a little less than one. // And the thing that saved them was not a machine. // It was a room full of people who were willing to throw their own plan away and start again. ///
+
+### Notes
+
+- The last sentence is the one he has to keep. Slow it down, then stop.
+- The audio file is not recorded yet; without it the gate tells the teacher to read the script aloud.

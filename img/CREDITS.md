@@ -37,3 +37,13 @@
 | vi-13.jpg, vi-15.jpg, vi-16.jpg | Official GTA VI screenshots, (c) Rockstar Games / Take-Two Interactive. Not licensed for redistribution: used for teaching and commentary only, credited in the app, site is noindex. |
 | consoles-all.jpg | Wikimedia Commons, "All PlayStations (1-5, PSP, & Vita)", CC BY-SA 4.0, resized |
 | ps2.jpg | Wikimedia Commons, PS2-Versions, public domain, resized |
+
+## img/apollo/
+| File | Source |
+|---|---|
+| launch.jpg | NASA, "Apollo 13 launch (S70-34852)" — public domain |
+| service-module.jpg | NASA, "View of damaged Apollo 13 Service Module (AS13-58-8458)" — public domain |
+| mailbox.jpg | NASA, "Apollo 13 LM with Mailbox" — public domain |
+| mission-control.jpg | NASA, "View of Mission Control Center during Apollo 13 splashdown (S70-35471)" — public domain |
+| crew.jpg | NASA, "Apollo 13 crew before launch (S70-34767)" — public domain |
+| recovery.jpg | NASA, "Apollo 13 crew recovery after splashdown (S70-35610)" — public domain (not used in the lesson) |

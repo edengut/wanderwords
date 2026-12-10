@@ -171,9 +171,11 @@ html.zoomed, html.zoomed body { overflow: hidden; }
 .passport { background: repeating-linear-gradient(0deg, transparent 0 31px, #2747c912 31px 32px), #f3f6ff; border: 2px solid #c9d3f5; border-radius: 14px; padding: 6px 18px 18px; }
 .quiz .q { display: grid; grid-template-columns: 1fr minmax(200px, 1.3fr) 104px; gap: 10px; align-items: center; padding: 9px 0; border-bottom: 1px dashed #c9d3f5; }
 .quiz select { font: inherit; min-height: 44px; padding: 8px 10px; border-radius: 10px; border: 1px solid #c9d3f5; background: #fff; width: 100%; }
-.stamp { font: 700 .75rem var(--mono); letter-spacing: .08em; text-align: center; font-style: normal; border-radius: 6px; padding: 4px 6px; opacity: 0; transform: scale(2) rotate(-12deg); transition: opacity .25s, transform .3s cubic-bezier(.3, 1.6, .5, 1); }
-.q.ok .stamp { opacity: 1; transform: rotate(-8deg); color: var(--ok); border: 2px solid var(--ok); }
-.q.bad .stamp { opacity: 1; transform: rotate(6deg); color: var(--bad); border: 2px solid var(--bad); }
+/* Hidden stamps stay at their real size: scaling an invisible box made it overlap the select beneath. */
+.stamp { font: 700 .75rem var(--mono); letter-spacing: .08em; text-align: center; font-style: normal; border-radius: 6px; padding: 4px 6px; opacity: 0; transform: rotate(-12deg); }
+.q.ok .stamp { opacity: 1; transform: rotate(-8deg); color: var(--ok); border: 2px solid var(--ok); animation: stamp-in .3s cubic-bezier(.3, 1.6, .5, 1); }
+.q.bad .stamp { opacity: 1; transform: rotate(6deg); color: var(--bad); border: 2px solid var(--bad); animation: stamp-in .3s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes stamp-in { from { opacity: 0; transform: scale(2) rotate(-12deg); } }
 .q.bad select { border-color: var(--bad); }
 .score { font: 800 1.3rem var(--display); }
 
@@ -285,7 +287,7 @@ main > .rules .rule { box-shadow: 0 6px 16px #0003; }
 .listen-qs { margin: 0; padding-left: 20px; }
 .listen-qs li { margin-bottom: 8px; }
 .listen-script { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 10px; }
-.listen-script summary { cursor: pointer; font-weight: 600; }
+.listen-script summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
 /* Money bin gate: a subscription menu whose total updates as he ticks. Shared so any theme can use it. */
 .pay { border: 2px solid var(--line); border-radius: 12px; padding: 14px 16px; background: var(--paper2); }
 .pay h3 { margin: 0 0 4px; font-size: 1.2rem; }
