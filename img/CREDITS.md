@@ -46,4 +46,9 @@
 | mailbox.jpg | NASA, "Apollo 13 LM with Mailbox" — public domain |
 | mission-control.jpg | NASA, "View of Mission Control Center during Apollo 13 splashdown (S70-35471)" — public domain |
 | crew.jpg | NASA, "Apollo 13 crew before launch (S70-34767)" — public domain |
-| recovery.jpg | NASA, "Apollo 13 crew recovery after splashdown (S70-35610)" — public domain (not used in the lesson) |
+
+## img/tree/
+| File | Source |
+|---|---|
+| oliver-2023.jpg | Warner Music New Zealand, "Oliver Tree in 2023" — Wikimedia Commons, CC BY 3.0. Cropped from the Commons original. |
+| oliver-2019.jpg | The Woody Show, "Oliver Tree Gives Randy a Makeover!" (screenshot, Feb 2019) — Wikimedia Commons, CC BY 3.0. Cropped and resized from the Commons original. |

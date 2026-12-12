@@ -28,7 +28,7 @@
   <desc>Static site architecture: files, runtime, rendered pages, the lesson data contract split into an always-loaded index and lazy lesson bodies, course position, how to extend it, and the build checks.</desc>
   <rect class="bg" width="1600" height="1484"/>
   <text class="h" x="40" y="52">Wanderwords — architecture</text>
-  <text class="det" x="40" y="76">static site · no build step · 8 lessons · one lesson object drives four views · state in localStorage</text>
+  <text class="det" x="40" y="76">static site · no build step · 10 lessons · one lesson object drives four views · state in localStorage</text>
   <text class="det" x="1560" y="52" text-anchor="end">2026-11-22</text>
   <text class="det" x="1560" y="72" text-anchor="end">verified: 11 routes clean · 0 accessibility violations · no blur / no opacity-on-scroll</text>
 
@@ -47,7 +47,7 @@
 
   <rect class="boxHot" x="56" y="188" width="328" height="34"/>
   <text class="code" x="68" y="210">data/index.js</text>
-  <text class="det" x="196" y="210">menu + word lists · always · 24 KB</text>
+  <text class="det" x="196" y="210">menu + word lists · always · 30 KB</text>
 
   <rect class="boxHot" x="56" y="228" width="328" height="34"/>
   <text class="code" x="68" y="250">data/lessons/lN.js</text>
@@ -120,14 +120,14 @@
   <text class="lbl" x="1296" y="168">Teacher lesson</text>
   <text class="det" x="1296" y="186">timer · phase plan (sums to 50 min)</text>
   <text class="det" x="1296" y="202">answer keys · listening script</text>
-  <text class="det" x="1296" y="218">flight log · "landed" tick</text>
+  <text class="det" x="1296" y="218">flight log · landed flag shown</text>
   <text class="det" x="1296" y="234">password-gated, not security</text>
 
   <rect class="box" x="996" y="256" width="272" height="96"/>
   <text class="lbl" x="1008" y="276">Lesson list</text>
   <text class="det" x="1008" y="294">one boarding pass per lesson</text>
   <text class="det" x="1008" y="310">level from → to · word count · 50 min</text>
-  <text class="det" x="1008" y="326">done stamp: data flag or teacher tick</text>
+  <text class="det" x="1008" y="326">done stamp: data flag only</text>
 
   <rect class="box" x="1284" y="256" width="260" height="96"/>
   <text class="lbl" x="1296" y="276">Cards (all words)</text>
@@ -205,7 +205,7 @@
   <text class="lbl" x="68" y="696">challenge · homework</text>
   <text class="det" x="68" y="714">printed on student page; homework is the only take-away task</text>
   <text class="det" x="68" y="730">labels{ cards, phrases } renames the two page sections per lesson</text>
-  <text class="det" x="68" y="746">done: true marks a lesson landed before the device ever ticks it</text>
+  <text class="det" x="68" y="746">done: true marks a lesson landed; no device state involved</text>
 
   <rect class="boxStore" x="812" y="676" width="732" height="86"/>
   <text class="lbl" x="824" y="696">what the object does NOT hold</text>

@@ -1,6 +1,6 @@
 // Lesson 5 body — loaded only when the lesson is opened.
 (window.LESSON_CONTENT = window.LESSON_CONTENT || {})[5] = {
-  goal: "Work at C1: build word families, rewrite key-word transformations, read for stance and hedging, hold a 2-minute long turn, and argue both sides of a technology question in 220–260 words.",
+  goal: "Work at light C1 (upper B2+): build word families, rewrite key-word transformations, read for stance and hedging, hold a 2-minute long turn, and argue both sides of a technology question in 180–220 words.",
   gates: {
     warmup: [
       "2040: arrival",
@@ -8,18 +8,15 @@
     ],
     reading: [
       "Read between the lines",
-      "Read once for the argument, once for stance. Mark every hedge and every boost."
+      "Read once for the argument, once for stance. Say every hedge and every boost aloud, and note where it sits."
     ],
     rules: ["Language systems", "Build the word family, then transform the sentence without changing its meaning."],
     drill: [
       "Transformations",
       "Word formation, key-word transformations and collocations. Name the pattern behind every answer."
     ],
-    words: ["Upgrade your lexis", "Build the word family, not just the base word. Then use it in a claim."],
-    quiz: [
-      "Systems check",
-      "Word formation, transformations and collocations. Name the pattern behind every answer."
-    ],
+    words: ["Upgrade your lexis", "Learn the word, its family and the claim it can carry. Then use it in a sentence of your own."],
+    quiz: ["Systems check", "Match each word to its meaning. If two look close, say how they differ."],
     speak: ["Long turn: 2040", "Two minutes uninterrupted, then concede one counter-argument and rebut it."]
   },
   warmup: [
@@ -55,13 +52,14 @@
     }
   ],
   reading: {
-    title: "What Will Technology Look Like in 2040?",
+    title: "2040: what the forecasts leave out",
     paragraphs: [
-      "Many experts believe that technology will transform our lives completely in the next fifteen years. One of the most important areas is artificial intelligence. AI is already helping doctors find diseases faster and helping students learn in personalised ways. In the future, AI will become even smarter and more useful.",
-      "Autonomous vehicles are another exciting development. Cars, buses and even delivery drones will move by themselves. This could make transport safer and reduce traffic. At the same time, robotics will continue to grow. Robots may help elderly people at home, work in dangerous places, or assist in schools.",
-      "Entertainment and education will also change. Virtual reality will become more immersive, allowing teenagers to explore historical places, practise sports, or meet friends in digital worlds that feel almost real. Special glasses and contact lenses could enhance the way we see the world by adding digital information to real life.",
-      "Scientists are also working hard to innovate in energy and the environment. Future cities will use more sustainable technology, such as solar roads and buildings that produce their own electricity. Some people even dream of futuristic transport systems, like high-speed trains in tubes or flying taxis.",
-      "Of course, nobody can predict the future perfectly. There will certainly be new problems as well as new solutions. However, many believe that the next big breakthrough in technology could improve life for millions of people around the world — if we use it wisely."
+      "Forecasts about 2040 tend to arrive in the same confident tone. Artificial intelligence will diagnose disease earlier; autonomous vehicles will make roads safer; immersive classrooms will replace the school trip. Most experts predict that these tools will be ordinary by then. None of the predictions is baseless. Yet they are usually presented without their costs, and the debate that matters is not whether the technology will arrive, but who will benefit and who will be expected to absorb the disruption.",
+      "Medicine is arguably at the forefront of the change. Algorithm-based tools can already read a scan faster than a radiologist, and they may well enhance the accuracy of a diagnosis. What such systems cannot do is take responsibility. When an algorithm is wrong, the consequences fall on a patient and a doctor, not on the company that trained the model. The heavier a hospital's reliance on automated triage, the more urgent the question of accountability becomes.",
+      "Driverless transport is a double-edged sword. On one count it is likely to cut accidents caused by human error; on another, it may displace workers who drive for a living. Every automated depot makes a few jobs become redundant, and the people concerned are rarely the ones who gain. This is not an argument against automation; it is an argument against pretending that the gains and the losses fall on the same people.",
+      "Immersive technology raises subtler questions. A virtual environment can make a history lesson vivid, yet reliance on it may weaken the patient work of imagining another century from documents and objects. The unintended consequences of convenience are usually invisible at the point of sale: nobody counts the attention a screen quietly takes until it is already gone.",
+      "Sustainability is often presented as a technical problem with a technical solution: better batteries, smarter grids, cutting-edge materials. Those innovations matter. But sustainable growth also depends on regulation — on the rules that decide what a company may measure, sell or keep. Where surveillance is profitable and unregulated, it expands; the algorithm simply follows the incentive.",
+      "None of this justifies refusing the technology. It suggests a different question: not 'what will 2040 look like?' but 'what will we have agreed to by then?' The answer is likely to be settled in law and in budgets, long before it appears in a product launch."
     ]
   },
   rules: [
@@ -111,19 +109,13 @@
   ],
   drill: [
     [
-      "Experts ___ that AI will become part of everyday life.",
+      "Most experts ___ that these tools will be ordinary by 2040.",
       ["predict", "predictable", "prediction"],
       "predict"
     ],
-    [
-      "The ___ of AI raises difficult ethical questions.",
-      ["innovation", "innovative", "innovate"],
-      "innovation"
-    ],
-    ["Driverless cars depend on ___ sensors.", ["reliable", "reliant", "reliability"], "reliable"],
     ["Governments will have to ___ the technology.", ["regulate", "regulation", "regulatory"], "regulate"],
     [
-      "___ transport could cut the number of accidents.",
+      "___ transport could cut the number of accidents caused by human error.",
       ["Autonomous", "Autonomy", "Autonomously"],
       "Autonomous"
     ],
@@ -147,31 +139,24 @@
       ["may well be", "may well", "well may"],
       "may well be"
     ],
-    [
-      "VR is so immersive that users forget reality. → So immersive ___ that users forget reality.",
-      ["is VR", "VR is", "does VR"],
-      "is VR"
-    ],
     ["AI is ___ the forefront of medical research.", ["at", "in", "on"], "at"],
     ["Every technology is a double-___ sword.", ["edged", "edging", "edge"], "edged"],
-    ["Automation could make many jobs ___.", ["redundant", "redundancy", "redundantly"], "redundant"],
     [
       "We must weigh the benefits against the ___ consequences.",
       ["unintended", "unintentional", "unintentionally"],
       "unintended"
-    ],
-    ["There is growing ___ on technology in schools.", ["reliance", "reliant", "rely"], "reliance"]
+    ]
   ],
   questions: [
     {
       name: "🔍 Reading: stance & structure",
       qs: [
-        "The writer says 'nobody can predict the future perfectly'. What attitude does that signal, and why does the writer need it?",
-        "Find two hedges (may, could, believe, dream) and explain what each one protects the writer from claiming.",
-        "The last paragraph begins 'However'. What does it contrast with, and what effect does that have on the article's message?",
+        "The writer says forecasts 'tend to arrive in the same confident tone'. What attitude does that phrase signal, and what does the writer want instead?",
+        "Find three hedges (tend to, may well, is likely to, arguably) and explain what each one protects the writer from claiming.",
+        "The final paragraph begins 'None of this justifies refusing the technology'. What is being conceded, and what does that concession do to the argument?",
         "Which benefit is stated most strongly, and which most cautiously? Quote the exact wording.",
         "Summarise the article's argument in one sentence of no more than 25 words.",
-        "The article never mentions job losses or surveillance. What does that omission suggest about its intended reader?"
+        "The forecasts leave out costs. Name two costs the article puts back in, and say who pays for each."
       ]
     },
     {
@@ -213,12 +198,12 @@
       student: ["Pick one projection. Speak for 60 seconds: what is happening, who gains, what could go wrong?"]
     },
     {
-      min: 12,
+      min: 10,
       name: "Reading: argument and stance",
       teacher: [
-        "First read: what is the writer's overall position? Second read: mark every hedge, boost and concession.",
+        "First read: what is the writer's overall position? Second read: he says every hedge and every boost aloud and says where it sits.",
         "Ask the six reading questions. Insist on evidence: 'Which words tell you that?'",
-        "Push past summary: why does the writer avoid mentioning job losses? Who is this text written for?"
+        "Push past summary: what does the writer want the reader to have decided by 2040?"
       ],
       student: [
         "Read once for the argument, once for stance.",
@@ -227,51 +212,54 @@
     },
     {
       min: 8,
+      name: "New words",
+      teacher: [
+        "Sixteen words, two groups. He reads each example aloud, guesses the meaning, then taps. Pick four he must use later in the lesson.",
+        "Personal link: which of these has he already met in a phone, a game or a car?"
+      ],
+      student: ["Learn 16 new words across two groups.", "Give your own example for four of them."]
+    },
+    {
+      min: 10,
       name: "Language: word families and transformations",
       teacher: [
-        "Word formation: he builds noun → adjective → adverb before you show the card. Drill the spelling changes.",
+        "Word formation: he builds the family for predict, rely, regulate, sustain before you show the card. Drill the spelling changes.",
         "Transformations: he says the full sentence first, then taps. Rule: same meaning, 3–6 words, no word-by-word translation.",
         "Concession: he turns one opinion into 'While it is true that…, …'."
       ],
       student: [
-        "Build the word family for innovate, predict, rely, regulate.",
+        "Build the word families for predict, rely, regulate, sustain.",
         "Rewrite two sentences with the same meaning.",
         "Make one concessive sentence about AI."
       ]
     },
     {
-      min: 10,
+      min: 8,
       name: "Practice: systems check",
       teacher: [
-        "He does the 15 transformations and word-formation items, then the matching quiz.",
+        "He does the ten language items, then the matching quiz for the sixteen words.",
         "For every mistake he names the pattern (suffix, structure, collocation), not just the answer."
       ],
-      student: ["Complete the 15 language items.", "Do the matching quiz (22 words)."]
+      student: ["Complete the ten language items.", "Do the matching quiz (16 words)."]
     },
     {
-      min: 10,
-      name: "Speaking: long turn and rebuttal",
+      min: 9,
+      name: "Speaking: long turn, rebuttal, essay skeleton",
       teacher: [
         "Two-minute long turn on one projection. No interruptions. Then attack his position: 'But what about…?'",
         "He must concede one real point and rebut it, using one phrase from the argument bank.",
-        "Then two debate questions. Demand a claim, evidence and a concession every time."
+        "Then two debate questions. Demand a claim, evidence and a concession every time.",
+        "Last three minutes: fix 2–3 errors and build the essay skeleton — claim, concession, rebuttal, evidence, conclusion.",
+        "Set the 180–220-word essay; he brings the draft next lesson before using Write & Improve."
       ],
       student: [
         "Speak for two minutes without stopping.",
         "Concede one counter-argument, then rebut it.",
-        "Answer two debate questions."
+        "Answer two debate questions.",
+        "Plan the essay skeleton: claim, concession, rebuttal, evidence, conclusion."
       ]
-    },
-    {
-      min: 5,
-      name: "Wrap-up: essay skeleton",
-      teacher: [
-        "Fix 2–3 errors. Build the essay skeleton together: claim, concession, rebuttal, evidence, conclusion.",
-        "Set the 220–260-word essay; tell him to submit it to Cambridge Write & Improve and bring the feedback."
-      ],
-      student: ["Help plan the essay skeleton.", "Check the homework."]
     }
   ],
   challenge: "Two-minute long turn, uninterrupted: 'By 2040, technology will do more good than harm.' Concede one real risk, rebut it, and use three C1 structures plus four new words.",
-  homework: "Write a 220–260-word essay: 'Technological progress does more harm than good.' Discuss both views and give your own opinion. Use 6 new words, two concessive structures, one hedge and one concrete example from your own life. Submit it to Cambridge Write & Improve, then bring the feedback to the next lesson."
+  homework: "Write a 180–220-word essay: 'Technological progress does more harm than good.' Discuss both views and give your own opinion. Use 6 new words, two concessive structures, one hedge and one concrete example from your own life. Check it against the lesson's skeleton, then submit it to Cambridge Write & Improve and bring both the draft and the feedback next lesson."
 };

@@ -1,0 +1,238 @@
+/* Lesson 11 theme: "grant" — a funder's letterhead. Cream paper, ink navy, a red
+   rubber stamp, typewriter labels, ruled receipt edges. Scoped to body.grant.
+   No backdrop-filter, no fixed backgrounds, finite animations only. */
+body.grant {
+  --paper: #f7f1e3; --paper2: #efe6d2; --ink: #17202e; --muted: #5b6572; --line: #d3c6ad;
+  --stamp: #b4372b; --seal: #2c5d7c; --ok: #2f6b46; --bad: #a83228;
+  --display: "Fraunces", Georgia, serif; --mono: "Space Mono", ui-monospace, Menlo, monospace;
+  background:
+    radial-gradient(1px 1px at 20% 12%, #00000012 50%, transparent 51%),
+    radial-gradient(1px 1px at 70% 30%, #00000010 50%, transparent 51%),
+    linear-gradient(180deg, #fdf8ec 0, #f7f1e3 40vh, #efe5d0 100%);
+  background-attachment: scroll;
+  color: var(--ink);
+}
+html:has(body.grant) { background: #efe5d0; }
+
+.grant header {
+  background: #17202ef2; border-bottom: 3px double #d3c6ad;
+}
+.grant .logo { color: #f7f1e3; }
+.grant .logo-mark { background: var(--stamp); color: #f7f1e3; border-radius: 4px; transform: rotate(-3deg); box-shadow: 2px 2px 0 #00000040; }
+.grant .board span { background: #0f1722; color: #e9dcc4; }
+.grant .board .board-k { color: #9aa6b5; }
+
+.grant main > h1, .grant main > h2, .grant main > .lead, .grant main > .kicker, .grant h2 { color: var(--ink); }
+.grant main > h2 { text-shadow: none; }
+.grant .kicker { color: var(--stamp); }
+.grant .lead { color: var(--muted); }
+.grant a { color: var(--seal); }
+
+.grant .ticket {
+  background: var(--paper); border: 2px solid var(--ink); border-radius: 6px;
+  box-shadow: 5px 5px 0 var(--ink);
+}
+.grant .ticket h1 { color: var(--ink); }
+.grant .ticket-stub { background: var(--paper2); border-left: 2px dashed var(--line); }
+.grant .pass-route b, .grant .ticket-route b { color: var(--stamp); }
+
+.grant .gate-no {
+  background: var(--ink); color: var(--paper); border-radius: 4px;
+  font-family: var(--mono); box-shadow: 3px 3px 0 var(--stamp);
+}
+.grant .gate-no b { color: #f0d9a8; }
+.grant .gate-body { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; }
+
+.grant .box, .grant .rule, .grant .phase, .grant .quiz, .grant .pay, .grant .listen, .grant .write {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 6px;
+}
+.grant .box { box-shadow: 3px 3px 0 #00000012; }
+
+.grant button, .grant .btn {
+  background: var(--ink); color: var(--paper); border-radius: 4px;
+  box-shadow: 3px 3px 0 var(--stamp); font-family: var(--mono); letter-spacing: .04em;
+}
+.grant button:hover, .grant .btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--stamp); }
+.grant button.ghost, .grant .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); box-shadow: none; }
+
+.grant .tag-card {
+  background: #fffaf0; border: 1px solid var(--line); border-radius: 4px;
+  box-shadow: 3px 3px 0 #00000010; font-family: var(--body);
+}
+.grant .tag-card.open { border-color: var(--stamp); }
+.grant .tag-hole { background: var(--paper2); border: 1px solid var(--line); }
+.grant .tag-w { font-family: var(--mono); font-weight: 700; letter-spacing: -.01em; }
+.grant .tag-m .m { color: var(--seal); }
+
+.grant .postcard { background: var(--paper); border: 1px solid var(--line); border-radius: 4px; box-shadow: 4px 4px 0 #00000012; }
+.grant .pc-img { background: linear-gradient(160deg, #e6d9bf, #cbb896); }
+.grant .pc-stamp { filter: grayscale(.2); }
+.grant .pc-hand { color: var(--stamp); }
+
+.grant .reading { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; }
+.grant .reading h3 { color: var(--ink); border-bottom: 2px double var(--line); padding-bottom: 8px; }
+
+.grant .rule .form { background: var(--paper2); border-left: 3px solid var(--stamp); }
+.grant .phrase { background: var(--paper2); border: 1px dashed var(--line); }
+.grant .bubble { background: var(--paper); border: 1px solid var(--line); }
+.grant .bubble b { background: var(--stamp); color: var(--paper); }
+
+.grant .q.ok, .grant .q.bad { background: var(--paper); }
+.grant .q.ok .stamp { color: var(--ok); border-color: var(--ok); transform: rotate(-6deg); }
+.grant .q.bad .stamp { color: var(--bad); border-color: var(--bad); }
+
+.grant .card { background: var(--paper); border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); color: var(--ink); }
+.grant .card .m { color: var(--seal); }
+.grant .flash .card .w { color: var(--ink); }
+
+.grant .write-model { border-left-color: var(--stamp); background: #00000006; }
+.grant .write-model b { color: var(--stamp); }
+.grant .write-field textarea {
+  background: repeating-linear-gradient(180deg, #fffaf0 0 29px, #e7dcc5 29px 30px) 0 6px / 100% 30px local, #fffaf0;
+  border: 1px solid var(--line); color: var(--ink);
+}
+.grant .write-check li::marker { color: var(--stamp); }
+
+/* One finite stamp-in on gate titles; no infinite loops. */
+.grant .gate-no { animation: grant-stamp .45s cubic-bezier(.2, .9, .3, 1.2) both; }
+@keyframes grant-stamp {
+  from { transform: rotate(-4deg) scale(1.12); opacity: .6; }
+  to { transform: rotate(0) scale(1); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .grant .gate-no { animation: none; }
+}
+
+/* ---------- Playful space pass: the founder's own visual language ----------
+   Galaxy navy, nebula violet, rocket pink, star gold; paper stays cream so the
+   grant rules still read as a document. Gradients only — no downloaded assets. */
+body.grant {
+  --cosmos: #16123a; --nebula: #4b2f8a; --rocket: #ff5d73; --star: #ffd166;
+  --stamp: #ff5d73; --seal: #4b2f8a;
+}
+.grant header {
+  background:
+    radial-gradient(1.5px 1.5px at 12% 30%, #fff9 50%, transparent 51%),
+    radial-gradient(1px 1px at 38% 70%, #fff7 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 64% 20%, #ffd166cc 50%, transparent 51%),
+    radial-gradient(1px 1px at 86% 60%, #fff8 50%, transparent 51%),
+    linear-gradient(120deg, var(--cosmos), var(--nebula));
+  border-bottom: 3px solid var(--star);
+}
+.grant .logo-mark { background: var(--star); color: var(--cosmos); transform: rotate(-8deg); }
+.grant .board span { background: #0c0a24; color: var(--star); }
+
+.grant main::before {
+  content: ""; display: block; height: 10px; margin: -28px 0 18px; width: 100%;
+  background: repeating-linear-gradient(90deg, var(--rocket) 0 18px, var(--star) 18px 36px, var(--nebula) 36px 54px);
+  border-radius: 0 0 6px 6px;
+}
+.grant .kicker { color: var(--rocket); letter-spacing: .24em; }
+.grant .kicker::before { content: "🛸 "; }
+
+.grant .ticket { border-radius: 10px; box-shadow: 6px 6px 0 var(--cosmos); }
+.grant .gate-no {
+  background: linear-gradient(150deg, var(--cosmos), var(--nebula));
+  color: var(--star); border-radius: 8px; box-shadow: 4px 4px 0 var(--rocket);
+  transform: rotate(-2deg);
+}
+.grant .gate-no b { color: #fff; font-size: 1.5rem; }
+.grant .gate-body { border-radius: 10px; border-width: 1px; }
+.grant .gate-body h2 { letter-spacing: -.01em; }
+
+.grant .box, .grant .rule, .grant .phase, .grant .quiz, .grant .pay, .grant .listen, .grant .write, .grant .reading {
+  border-radius: 10px;
+}
+.grant .box { border-left: 4px solid var(--star); }
+.grant .rule .form { border-left-color: var(--rocket); background: #fff6e6; }
+.grant .rule h3 { color: var(--nebula); }
+
+.grant button, .grant .btn { border-radius: 10px; box-shadow: 3px 3px 0 var(--rocket); }
+.grant .btn.ghost, .grant button.ghost { border-radius: 10px; }
+
+.grant .tag-card { border-radius: 8px; box-shadow: 4px 4px 0 #16123a14; }
+.grant .tag-card.open { border-color: var(--rocket); box-shadow: 4px 4px 0 #ff5d7330; }
+.grant .tag-w { color: var(--cosmos); }
+.grant .tag-m .m { color: var(--nebula); }
+
+.grant .postcard { border-radius: 8px; box-shadow: 5px 5px 0 #16123a14; }
+.grant .pc-stamp { font-size: 22px; border-radius: 4px; }
+.grant .pc-hand { color: var(--rocket); }
+
+.grant .reading h3 { border-bottom: 2px solid var(--star); }
+.grant .reading.story { border: 2px dashed var(--nebula); background: #fffdf6; }
+.grant .reading.story h3 { border-bottom: 0; }
+.grant .reading.story h3::after { content: " 🛴"; }
+.grant .story-photo .pc-img { border-radius: 8px; border: 3px solid #fff; box-shadow: 6px 6px 0 var(--cosmos); }
+.grant .story-photo figcaption { font-size: .8rem; color: var(--muted); }
+
+.grant .card { border-radius: 12px; box-shadow: 8px 8px 0 var(--nebula); }
+.grant .flash .card .w { color: var(--cosmos); }
+.grant .write-model { border-left-color: var(--nebula); }
+.grant .write-model b { color: var(--nebula); }
+.grant .write-check li::marker { color: var(--rocket); }
+.grant .phrase { border-radius: 10px; background: #fff6e6; }
+.grant .bubble { border-radius: 12px; }
+.grant .bubble b { background: var(--nebula); }
+
+/* ---------- Alive pass: finite motion only (no infinite), transforms and stamps ---------- */
+@keyframes grant-rise { from { translate: 0 22px; scale: .985; } to { translate: 0 0; scale: 1; } }
+@keyframes grant-stamp-in { 0% { scale: 1.7; rotate: -9deg; } 65% { scale: .95; rotate: 2deg; } 100% { scale: 1; rotate: -2deg; } }
+@keyframes grant-wiggle { 0%, 100% { rotate: 0deg; } 30% { rotate: -2.5deg; } 70% { rotate: 2deg; } }
+@keyframes grant-tilt { 0%, 100% { rotate: 0deg; } 50% { rotate: -1.6deg; } }
+@keyframes grant-pop { from { scale: .8; } 70% { scale: 1.04; } to { scale: 1; } }
+@keyframes grant-drift { from { translate: -12px 0; } to { translate: 0 0; } }
+@keyframes grant-photo { from { scale: 1.06; rotate: 1deg; } to { scale: 1; rotate: 0deg; } }
+
+.grant .ticket { animation: grant-rise .62s cubic-bezier(.2, .9, .3, 1.15) both; }
+
+/* Scroll-driven stamp-in: transform only (scale/rotate), so fast scroll never repaints text. */
+.grant .gate-no {
+  animation: grant-stamp-in .7s cubic-bezier(.25, 1.2, .4, 1) both;
+  animation-timeline: view();
+  animation-range: entry 10% entry 55%;
+}
+
+.grant .postcard:hover { animation: grant-wiggle .5s ease-in-out; }
+.grant .tag-card:hover { animation: grant-tilt .45s ease-in-out; }
+.grant .phrase:hover { animation: grant-tilt .4s ease-in-out; }
+.grant button:active, .grant .btn:active { animation: grant-pop .22s ease-out; }
+.grant main::before { animation: grant-drift .8s cubic-bezier(.2, .8, .3, 1) both; }
+.grant .story-photo .pc-img:hover img { animation: grant-photo .5s ease-out; }
+.grant .flash .card { animation: grant-rise .35s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .grant *, .grant *::before, .grant *::after { animation: none !important; }
+}
+
+/* ---------- Route marker: the scooter, Love Death + Robots style ----------
+   Neon rim, chrome, sparks and a pair of shades that drops in. Finite, transform-only. */
+@keyframes ldr-chrome { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+/* Twenty black dots that reshape: scooter → glasses → bowl cut. Cream card so black reads. */
+.grant .pass-line.has-vehicle {
+  position: relative; display: inline-grid; place-items: center; min-width: 54px; padding: 0 2px;
+}
+.grant .pass-line.has-vehicle::before {
+  border-top: 2px solid #ff5d7380;
+  box-shadow: 0 0 10px #ff5d7370, 0 0 22px #ff5d7340;
+}
+.grant .dot-morph { display: inline-block; width: 46px; height: auto; vertical-align: middle; }
+.grant .dot-morph circle { fill: #0b0b0b; }
+.grant .dot-outline {
+  fill: #0b0b0b; stroke: #0b0b0b; stroke-width: .5; stroke-linecap: round; stroke-linejoin: round;
+  opacity: 0; transition: none;
+}
+.grant .dot-outline.on { opacity: 1; transition: opacity .16s ease-out; }
+.grant .dot-outline.on { opacity: 1; transition: opacity .16s ease-out; }
+/* Chrome-flicker on the level letters, once, like a title card. */
+.grant .ticket-route b, .grant .pass-route b {
+  background: linear-gradient(100deg, #f7f1e3 0%, #ffd166 22%, #ff5d73 45%, #f7f1e3 70%, #ffd166 100%);
+  background-size: 240% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: ldr-chrome 2.2s ease-in-out 1 both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .grant .pass-line.has-vehicle * { animation: none !important; }
+  .grant .ticket-route b, .grant .pass-route b { animation: none; color: var(--stamp); background: none; -webkit-text-fill-color: var(--stamp); }
+}

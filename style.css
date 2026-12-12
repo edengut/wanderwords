@@ -145,7 +145,7 @@ html.zoomed, html.zoomed body { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .lightbox { animation: none; } }
 .p0 .pc-img { background: linear-gradient(160deg, #ffd79a, #ff8a3d 60%, #b34b7a); }
 .p1 .pc-img { background: linear-gradient(180deg, #8fe3ff, #3ec1d3 55%, #f4deb0 56%); }
-.postcard figcaption { font: 600 1.05rem var(--body); margin-top: 8px; }
+.postcard figcaption { font: 600 1.05rem var(--body); margin-top: 8px; padding-right: 56px; }
 .pc-hand { display: block; font: 600 1.35rem var(--hand); color: var(--coral-ink); }
 .pc-stamp { position: absolute; right: 18px; bottom: 14px; width: 44px; height: 52px; background: var(--paper2); border: 3px dotted #fff; outline: 1px solid var(--line); display: grid; place-items: center; font-size: 22px; transform: rotate(6deg); }
 
@@ -255,8 +255,22 @@ main > h3.group { color: var(--gold); }
   .postcards { grid-template-columns: 1fr; }
   .quiz .q { grid-template-columns: 1fr 90px; }
   .quiz .q select { grid-column: 1 / -1; grid-row: 2; }
-  .timer { top: 58px; }
-  .timer .clock { font-size: 1.6rem; }
+  /* Phone: the header scrolls away and the timer sticks to the top, so the two never overlap. */
+  header { position: relative; }
+  /* Phone: the timer is a compact strip, not a panel — one row of clock, phase and buttons. */
+  .timer { top: 0; padding: 6px 10px; gap: 8px; border-radius: 12px; flex-wrap: nowrap; align-items: center; }
+  .timer .clock { font-size: 1.15rem; line-height: 1; }
+  .timer .now { min-width: 0; flex: 1 1 auto; }
+  .timer .pname { font-size: .7rem; letter-spacing: .02em; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .timer .flight { height: 8px; }
+  .timer .flight .bar { height: 8px; }
+  .timer .flight .plane { font-size: .8rem; }
+  .timer button { padding: 0 10px; font-size: .8rem; min-height: 44px; min-width: 44px; gap: 4px; box-shadow: none; }
+  .timer button[data-act="toggle"] span { display: none; }
+  .timer button[data-act="next"] { font-size: 0; }
+  .timer button[data-act="next"]::after { content: "⏭"; font-size: 1rem; }
+  .timer button[data-act="reset"] { font-size: 0; }
+  .timer button[data-act="reset"]::after { content: "↺"; font-size: 1rem; }
   .pass-stub { width: 76px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
@@ -313,3 +327,138 @@ main > .rules .rule { box-shadow: 0 6px 16px #0003; }
 .story-photo { margin: 0; }
 .story-photo .pc-img { height: 170px; }
 .story-photo figcaption { font-size: .85rem; color: var(--muted); margin-top: 6px; }
+
+/* Writing gate: prompt, model, live word count, criteria. Shared so any theme can use it. */
+.write { border: 2px solid var(--line); border-radius: 12px; padding: 14px 16px; background: var(--paper2); }
+.write-prompt { margin: 0 0 12px; font-weight: 600; }
+.write-model { border-left: 4px solid var(--ink); padding: 4px 0 4px 12px; margin: 0 0 14px; background: #00000006; }
+.write-model b { font: 700 .78rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.write-model p { margin: 6px 0 0; font-size: .95rem; }
+.write-field { display: block; }
+.write-field span { display: block; font: 700 .8rem var(--mono); letter-spacing: .06em; color: var(--muted); margin-bottom: 6px; }
+.write-field textarea { min-height: 176px; }
+.write-check { margin: 12px 0 0; padding-left: 20px; font-size: .92rem; }
+.write-check li { margin-bottom: 6px; }
+.write-note { margin: 10px 0 0; font-size: .8rem; }
+/* Embedded listening video (official YouTube embed, never a downloaded file). */
+.listen-video { position: relative; width: 100%; aspect-ratio: 16 / 9; margin-bottom: 8px; border-radius: 8px; overflow: hidden; background: #000; }
+.listen-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* ---------- Inbox ---------- */
+.head-tools { display: flex; align-items: center; gap: 10px; }
+.inbox-btn {
+  position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px;
+  background: #ffffff14; border: 1px solid #ffffff33; color: var(--gold); text-decoration: none; font-size: 1.15rem;
+}
+.inbox-btn:hover { background: #ffffff26; }
+.inbox-dot {
+  position: absolute; top: 7px; right: 7px; min-width: 9px; height: 9px; padding: 0 3px; border-radius: 999px;
+  background: var(--coral); color: #fff; font: 700 9px/9px var(--body); display: grid; place-items: center;
+}
+.mail-list { display: grid; gap: 12px; margin-top: 8px; }
+.mail {
+  display: grid; grid-template-columns: 1fr auto; gap: 2px 14px; align-items: baseline;
+  background: var(--paper); border: 2px solid transparent; border-radius: 14px; padding: 14px 16px;
+  text-decoration: none; color: var(--ink); box-shadow: 0 8px 22px #0003; min-height: 44px;
+}
+.mail.unread { border-color: var(--coral); }
+.mail-from { font: 700 .78rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--coral-ink); }
+.mail b { font-family: var(--display); font-size: 1.1rem; }
+.mail-preview { grid-column: 1; color: var(--muted); font-size: .9rem; }
+.mail-date { grid-column: 2; grid-row: 1; color: var(--muted); font: 700 .78rem var(--mono); }
+.mail-open { background: var(--paper); border-radius: 16px; padding: 22px 22px 26px; box-shadow: 0 14px 36px #0004; }
+/* The mail header is not the site header: undo the sticky dark bar it would inherit. */
+.mail-open .mail-head {
+  display: grid; gap: 4px; position: static; z-index: auto; background: none;
+  border: 0; border-bottom: 2px dashed var(--line); border-radius: 0;
+  padding: 0 0 14px; margin: 0 0 14px; color: var(--ink);
+}
+.mail-head b { font-family: var(--display); font-size: 1.35rem; }
+.mail-head span { color: var(--muted); font-size: .85rem; }
+.mail-open .btn { margin-top: 6px; }
+
+/* ---------- GGG: the student's own game ---------- */
+.game { background: var(--paper); border-radius: 18px; padding: 14px; box-shadow: 0 14px 36px #0005; display: grid; gap: 12px; }
+.game-hud { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.game-hud div { background: var(--paper2); border-radius: 10px; padding: 7px 10px; display: grid; gap: 1px; }
+.game-hud small { font: 700 .62rem var(--mono); letter-spacing: .08em; color: var(--muted); }
+.game-hud b { font: 700 1.1rem var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* The city: cells grow with every click and split at every power of two. */
+.build {
+  --hue: 0; --pulse: 1;
+  position: relative; height: 168px; border-radius: 14px; overflow: hidden;
+  background:
+    radial-gradient(1px 1px at 20% 30%, #ffffff33 50%, transparent 51%),
+    radial-gradient(1px 1px at 70% 60%, #ffffff26 50%, transparent 51%),
+    linear-gradient(160deg, #0b1533, #16244f 55%, #2a1c4a);
+  border: 1px solid #ffffff1f;
+}
+.build i {
+  position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 3px;
+  background: hsl(var(--h) 88% 62%);
+  box-shadow: 0 0 9px hsl(var(--h) 88% 60% / .55);
+  filter: hue-rotate(calc(var(--hue) * 1deg));
+  transition: left .26s cubic-bezier(.2,.8,.3,1), top .26s cubic-bezier(.2,.8,.3,1), filter .3s linear;
+  animation: cell-in .3s ease-out both;
+}
+.build.split i { animation: cell-split .45s ease-out both; }
+@keyframes cell-in { from { opacity: 0; scale: 0; } to { opacity: 1; scale: 1; } }
+@keyframes cell-split {
+  0% { scale: 1; }
+  45% { scale: 1.45; filter: brightness(1.6) hue-rotate(calc(var(--hue) * 1deg)); }
+  100% { scale: 1; }
+}
+.game.doubled .build { background: linear-gradient(160deg, #3b1260, #0f6b6b 55%, #a8305a); }
+
+.game-click {
+  position: relative; width: 100%; min-height: 128px; border-radius: 16px; overflow: hidden;
+  font: 800 1.6rem var(--display); letter-spacing: .1em; gap: 10px;
+  background: linear-gradient(135deg, var(--sun), var(--coral)); color: #fff; box-shadow: 0 10px 26px #ff5d7340;
+}
+.game-click .coin { font-size: 2rem; filter: drop-shadow(0 3px 0 #00000030); }
+.game-click.press .coin { animation: coin-pop .22s ease-out; }
+@keyframes coin-pop { 0% { transform: scale(1); } 45% { transform: scale(1.35) rotate(-8deg); } 100% { transform: scale(1); } }
+
+.game-upgrades { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.game-upgrades .up {
+  display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; align-items: center; text-align: left;
+  padding: 10px 12px; min-height: 68px; border-radius: 12px;
+}
+.up-ico { grid-row: 1 / 3; font-size: 1.5rem; line-height: 1; }
+.game-upgrades b { font-size: .92rem; line-height: 1.2; }
+.game-upgrades .up-cost { font: 400 .76rem var(--mono); opacity: .88; }
+.game-upgrades button:disabled { opacity: .45; cursor: not-allowed; }
+
+.game-code { display: flex; gap: 8px; align-items: end; flex-wrap: wrap; }
+.game-code label { flex: 1 1 200px; display: grid; gap: 4px; font: 700 .72rem var(--mono); letter-spacing: .08em; color: var(--muted); }
+.game-code input { min-height: 44px; border-radius: 10px; border: 1px solid var(--line); padding: 8px 12px; font: 1rem var(--body); }
+
+.game-ach { display: grid; gap: 6px; }
+.ach { display: grid; grid-template-columns: auto auto 1fr; gap: 2px 10px; align-items: center; border: 1px dashed var(--line); border-radius: 10px; padding: 8px 12px; opacity: .62; }
+.ach.got { opacity: 1; border-style: solid; border-color: var(--ok); background: #138a5b14; }
+.ach-ico { grid-row: 1 / 3; font-size: 1.3rem; }
+.ach b { font-size: .95rem; }
+.ach span:last-child { grid-column: 2 / -1; color: var(--muted); font-size: .82rem; }
+
+/* His "jumpy and colourful", and the achievement flash — both finite. */
+.game.jumpy { animation: ggg-jump 1s ease-in-out 3; }
+@keyframes ggg-jump {
+  0%, 100% { transform: translate(0, 0) rotate(0); filter: none; }
+  25% { transform: translate(-3px, 2px) rotate(-.6deg); filter: hue-rotate(40deg) saturate(1.4); }
+  50% { transform: translate(3px, -2px) rotate(.6deg); filter: hue-rotate(-30deg) saturate(1.5); }
+  75% { transform: translate(-2px, -1px) rotate(-.3deg); filter: hue-rotate(20deg) saturate(1.3); }
+}
+.game.flash-once { animation: ggg-flash .7s ease-out 2; }
+@keyframes ggg-flash { 0%, 100% { box-shadow: 0 14px 36px #0005; } 50% { box-shadow: 0 0 0 4px #ffc94a, 0 14px 36px #0005; } }
+
+@media (max-width: 640px) {
+  .game-upgrades { grid-template-columns: 1fr; }
+  .game-hud { grid-template-columns: repeat(2, 1fr); }
+  .build { height: 150px; }
+  .game-click { min-height: 104px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .game.jumpy, .game.flash-once, .build i, .build.split i, .game-click.press .coin { animation: none; }
+}
+}

@@ -18,7 +18,6 @@ function run(file, expression) {
   return new Function("window", `${source}\nreturn ${expression};`)({});
 }
 
-const index = run(path.join(root, "data/index.js"), "window.LESSONS");
 const bodies = fs.readdirSync(path.join(root, "data/lessons")).filter((f) => f.endsWith(".js"));
 
 const required = new Set([
@@ -27,16 +26,11 @@ const required = new Set([
   "app.js",
   "style.css",
   "data/index.js",
+  "data/inbox.js",
+  "data/game.js",
   ...bodies.map((f) => `data/lessons/${f}`),
   ...fs.readdirSync(path.join(root, "themes")).map((f) => `themes/${f}`),
 ]);
-
-for (const lesson of index) {
-  for (const group of lesson.groups || []) {
-    // words live in the index, nothing to fetch
-    void group;
-  }
-}
 
 for (const file of bodies) {
   const content = run(path.join(root, "data/lessons", file), "window.LESSON_CONTENT");
@@ -44,7 +38,6 @@ for (const file of bodies) {
     for (const item of body.warmup || []) if (item.img) required.add(item.img);
     for (const photo of body.story?.photos || []) required.add(photo.img);
     if (body.listen?.audio) required.add(body.listen.audio);
-    for (const phase of body.phases || []) void phase;
   }
 }
 
@@ -66,17 +59,9 @@ for (const file of bodies) {
     }
   }
 
-  const routes = ["#/", "#/student", "#/cards", "#/teacher", ...index.map((l) => `#/student/${l.n}`)];
-  console.log(`checking ${routes.length} routes render the app shell`);
-  for (const route of routes) {
-    try {
-      const res = await fetch(base + "/", { headers: { Connection: "close" } });
-      checked++;
-      if (!res.ok) failures.push(`${route} → HTTP ${res.status}`);
-    } catch (err) {
-      failures.push(`${route} → ${err.message}`);
-    }
-  }
+  // Hash routes never reach the server, so reachability cannot verify them.
+  // Rendering and console errors need a browser (see the checklist in CLAUDE.md).
+  console.log("hash routes not checked here: they need a browser");
 
   console.log(`\n${checked} checks, ${failures.length} failure(s)`);
   for (const f of failures) console.log(`  ! ${f}`);

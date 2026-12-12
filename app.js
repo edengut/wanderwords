@@ -50,7 +50,7 @@ function loadThemeFonts(name) {
 }
 
 // Lesson bodies load on demand: data/index.js holds the menu, the decks and the word
-// lists (16 KB); data/lessons/lN.js holds one lesson's reading, tasks and phases.
+// lists (~30 KB); data/lessons/lN.js holds one lesson's reading, tasks and phases.
 const bodyCache = new Map();
 function loadLessonBody(n) {
   if (bodyCache.has(n)) return bodyCache.get(n);
@@ -72,10 +72,15 @@ let routeToken = 0;
 async function route() {
   clearInterval(timer?.tick);
   timer = null;
+  clearInterval(window.__gggTick);
+  document.body.classList.remove("game-on");
   const token = ++routeToken;
   const [, role, a] = location.hash.replace(/^#/, "").split("/");
   const teacher = (() => { try { return sessionStorage.getItem("travel-teacher") === "1"; } catch { return false; } })();
   $who.textContent = role === "teacher" ? "CREW" : role ? "PASSENGER" : "BOARDING";
+  updateInboxDot();
+  const inboxBtn = document.querySelector(".inbox-btn");
+  if (inboxBtn) inboxBtn.hidden = role === "teacher";
   window.scrollTo(0, 0);
   const theme = (a && ["teacher", "student"].includes(role) && lesson(a)?.theme) || "";
   document.body.className = theme;
@@ -86,6 +91,8 @@ async function route() {
   }
   if (role === "student") return a ? showLesson(a, "student", token) : renderList("student");
   if (role === "cards") return renderAllCards();
+  if (role === "inbox") return renderInbox(a);
+  if (role === "game") return loadGame(token);
   renderHome();
 }
 
@@ -121,11 +128,125 @@ function renderHome() {
 }
 
 // A boarding-pass link: main part + tear-off stub.
-function pass(href, cls, label, title, sub, icon, from = "B1", to = "B2") {
+// The route marker is the plane by default; a lesson may carry a dot-morph instead
+// (l.routeIcon): 20 dots that reshape through six silhouettes, random order. Used on the lesson
+// ticket only — the lesson list keeps the plane, so the menu stays calm.
+function vehicleMark(icon) {
+  return icon
+    ? `<span class="pass-line has-vehicle" aria-hidden="true"><svg class="dot-morph" data-dots viewBox="0 0 60 34" role="img" aria-label="Scooter, glasses, bowl cut, guitar, rocket, cassette"><title>Scooter, glasses, bowl cut, guitar, rocket, cassette</title></svg></span>`
+    : `<span class="pass-line">✈</span>`;
+}
+
+// Six silhouettes, each exactly twenty dots arranged as closed contours. Every contour is a
+// shape that reads when filled: solid icons with holes cut by even-odd (glasses lenses stay solid,
+// a rocket window, a guitar sound hole and cassette reels become holes).
+const DOT_SHAPES = [
+  [ // scooter: rear wheel, front wheel, deck, stem+bar, seat
+    [[14,19],[20,25],[14,31],[8,25]],
+    [[42,19],[48,25],[42,31],[36,25]],
+    [[16,22],[37,22],[37,27],[16,27]],
+    [[33,23],[39,10],[43,10],[38,27]],
+    [[19,15],[27,15],[27,19],[19,19]]
+  ],
+  [ // glasses: two solid lenses, bridge
+    [[8,10],[14,10],[17,13],[14,16],[8,16],[5,13],[5,11],[7,10]],
+    [[28,10],[34,10],[37,13],[34,16],[28,16],[25,13],[25,11],[27,10]],
+    [[17,12],[25,12],[25,14],[17,14]]
+  ],
+  [ // bowl cut: one solid dome with a straight fringe and side flaps
+    [[12,30],[10,22],[12,15],[17,9],[24,7],[31,7],[38,9],[43,15],[45,22],[43,30],[41,27],[38,31],[34,27],[30,31],[26,27],[22,31],[18,27],[14,31],[12,30],[12,30]]
+  ],
+  [ // guitar: body (hole cut), neck, headstock
+    [[18,14],[13,19],[14,24],[18,28],[24,28],[29,24],[30,18],[25,13]],
+    [[20,18],[23,21],[20,24],[17,21]],
+    [[28,17],[38,8],[41,10],[30,20]],
+    [[38,6],[42,5],[44,9],[40,10]]
+  ],
+  [ // rocket: nose+body (window cut), two fins
+    [[30,2],[26,10],[25,20],[26,26],[27,28],[30,30],[33,28],[34,26],[35,20],[34,10]],
+    [[25,20],[21,29],[26,28]],
+    [[35,20],[39,29],[34,28]],
+    [[30,12],[33,15],[30,18],[27,15]]
+  ],
+  [ // cassette: shell, two reel holes, label
+    [[10,8],[50,8],[50,26],[38,26],[36,22],[24,22],[22,26],[10,26]],
+    [[22,11],[26,15],[22,19],[18,15]],
+    [[38,11],[42,15],[38,19],[34,15]],
+    [[24,23],[36,23],[36,25],[24,25]]
+  ]
+];
+const DOT_STEPS = 8, DOT_HOLD = 900, DOT_MOVE = 700;
+const prefersStill = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function mountDotMorph(root = $app) {
+  const host = root.querySelector("[data-dots]");
+  if (!host || host.dataset.mounted) return;
+  host.dataset.mounted = "1";
+  const NS = "http://www.w3.org/2000/svg";
+  // Flatten each shape's contours into one 20-point list: dots keep a stable identity across shapes.
+  const shapes = DOT_SHAPES.map((contours) => contours.flat());
+  const ink = document.createElementNS(NS, "g");
+  ink.setAttribute("class", "dot-outline");
+  ink.setAttribute("fill-rule", "evenodd");
+  host.appendChild(ink);
+  const dots = shapes[0].map(() => {
+    const c = document.createElementNS(NS, "circle");
+    c.setAttribute("r", "1.4");
+    host.appendChild(c);
+    return c;
+  });
+  let drawn = -1;
+  const outline = (shape) => {
+    if (drawn === shape) return;
+    drawn = shape;
+    ink.textContent = "";
+    DOT_SHAPES[shape].forEach((contour) => {
+      if (contour.length < 3) return;
+      const d = contour.map(([x, y], n) => `${n ? "L" : "M"}${x} ${y}`).join(" ") + " Z";
+      const pathEl = document.createElementNS(NS, "path");
+      pathEl.setAttribute("d", d);
+      ink.appendChild(pathEl);
+    });
+  };
+  const place = (i, a, b, t) => {
+    dots[i].setAttribute("cx", (a[0] + (b[0] - a[0]) * t).toFixed(2));
+    dots[i].setAttribute("cy", (a[1] + (b[1] - a[1]) * t).toFixed(2));
+  };
+  shapes[0].forEach((p, i) => place(i, p, p, 0));
+  if (prefersStill()) { outline(0); ink.classList.add("on"); return; }
+  // Random next shape, never the same twice in a row. Finite: DOT_STEPS moves, then it rests.
+  const rnd = (not) => {
+    let n = Math.floor(Math.random() * shapes.length);
+    if (n === not) n = (n + 1 + Math.floor(Math.random() * (shapes.length - 1))) % shapes.length;
+    return n;
+  };
+  let cur = 0, next = rnd(0), curSlot = -1;
+  const start = performance.now();
+  const total = DOT_STEPS * (DOT_MOVE + DOT_HOLD);
+  const step = (now) => {
+    const t = Math.max(0, now - start);
+    if (t >= total) {
+      shapes[next].forEach((p, i) => place(i, p, p, 0));
+      outline(next); ink.classList.add("on");
+      return;
+    }
+    const slot = Math.floor(t / (DOT_MOVE + DOT_HOLD));
+    if (slot !== curSlot) { curSlot = slot; cur = next; next = rnd(cur); }
+    const k = t % (DOT_MOVE + DOT_HOLD);
+    const ease = Math.min(k / DOT_MOVE, 1), soft = ease * ease * (3 - 2 * ease);
+    shapes[cur].forEach((p, i) => place(i, p, shapes[next][i], soft));
+    if (k >= DOT_MOVE) { outline(next); ink.classList.add("on"); }
+    else ink.classList.remove("on");
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+function pass(href, cls, label, title, sub, icon, from = "B1", to = "B2", routeIcon) {
   return `<a class="pass ${cls}" href="${href}">
     <div class="pass-main">
       <div class="pass-top"><span>${label}</span><span>WANDERWORDS AIR</span></div>
-      <div class="pass-route"><b>${from}</b><span class="pass-line">✈</span><b>${to}</b></div>
+      <div class="pass-route"><b>${from}</b>${vehicleMark(routeIcon)}<b>${to}</b></div>
       <h2>${esc(title)}</h2><p>${esc(sub)}</p>
     </div>
     <div class="pass-stub"><div class="pass-icon">${icon}</div><div class="barcode"></div></div>
@@ -153,9 +274,8 @@ function renderLogin() {
 }
 
 function renderList(role) {
-  // A lesson is landed when the data says so (data/index.js `done: true`) or when this
-  // device ticked it on the lesson page. The data flag is what every device sees.
-  // Landed is a data fact, not device state: data/index.js carries done: true.
+  // Landed is a data fact, not device state: only data/index.js `done: true` counts,
+  // so every device shows the same schedule.
   const landedSet = new Set(LESSONS.filter((l) => l.done).map((l) => l.n));
   const landed = (n) => landedSet.has(n);
   const count = landedSet.size;
@@ -169,6 +289,72 @@ function renderList(role) {
       ${LESSONS.map((l) => pass(`#/${role}/${l.n}`, landed(l.n) ? "done" : "", `FLIGHT WW-${String(l.n).padStart(3, "0")}`,
         l.title, `${wordsOf(l).length} words · ${l.phaseCount || 0} gates · 50 min`, landed(l.n) ? "✅" : l.icon || "🌍", l.from, l.to)).join("")}
     </div>`;
+}
+
+// ---------- Inbox ----------
+// Read state is per device; the dot in the header follows it.
+const mailRead = () => store.get("mailRead", []);
+function updateInboxDot() {
+  const dot = document.querySelector("[data-inbox-dot]");
+  if (!dot) return;
+  const unread = (window.INBOX || []).filter((m) => m.unread && !mailRead().includes(m.id)).length;
+  dot.hidden = unread === 0;
+  dot.textContent = unread > 1 ? String(unread) : "";
+}
+
+function renderInbox(id) {
+  if (id) {
+    const mail = (window.INBOX || []).find((m) => m.id === id);
+    if (!mail) return renderInbox();
+    const read = mailRead();
+    if (!read.includes(mail.id)) { store.set("mailRead", [...read, mail.id]); updateInboxDot(); }
+    $app.innerHTML = `
+      <p class="kicker">Inbox</p>
+      <article class="mail-open">
+        <header class="mail-head">
+          <b>${esc(mail.subject)}</b>
+          <span>${esc(mail.from)} · ${esc(mail.address)} · ${esc(mail.date)}</span>
+        </header>
+        ${mail.body.map((p) => `<p>${esc(p)}</p>`).join("")}
+        ${mail.action ? `<a class="btn" href="${esc(mail.action.href)}">${esc(mail.action.label)}</a>` : ""}
+      </article>
+      <div class="row" style="margin-top:16px"><a class="btn ghost" href="#/inbox">← All mail</a></div>`;
+    return;
+  }
+  const read = mailRead();
+  $app.innerHTML = `
+    <p class="kicker">Inbox</p>
+    <h1 class="page">✉ Your mailbox</h1>
+    <p class="lead">${(window.INBOX || []).length} message${(window.INBOX || []).length === 1 ? "" : "s"}. Real mail, from people who read your work.</p>
+    <div class="mail-list">
+      ${(window.INBOX || []).map((m) => `
+        <a class="mail ${m.unread && !read.includes(m.id) ? "unread" : ""}" href="#/inbox/${esc(m.id)}">
+          <span class="mail-from">${esc(m.from)}</span>
+          <b>${esc(m.subject)}</b>
+          <span class="mail-preview">${esc(m.preview)}</span>
+          <span class="mail-date">${esc(m.date)}</span>
+        </a>`).join("")}
+    </div>
+    <div class="row" style="margin-top:24px"><a class="btn ghost" href="#/student">← My lessons</a></div>`;
+}
+
+// The game is its own script, fetched only when the route asks for it.
+function loadGame(token) {
+  $app.innerHTML = `<p class="kicker">K8 Games</p><h1 class="page">GGG</h1><p class="lead">Loading the build…</p>`;
+  const ready = () => {
+    if (token !== routeToken) return;
+    document.body.classList.add("game-on");
+    window.GGG_GAME($app, store);
+  };
+  if (window.GGG_GAME) return ready();
+  const script = document.createElement("script");
+  script.src = "data/game.js";
+  script.onload = ready;
+  script.onerror = () => {
+    if (token !== routeToken) return;
+    $app.innerHTML = `<div class="box"><b>The build could not be loaded.</b></div>`;
+  };
+  document.head.appendChild(script);
 }
 
 function navLinks(role, l) {
@@ -222,12 +408,14 @@ const questionsHtml = (l) => (qn = 0, l.questions.map((s) => `
 
 const phrasesHtml = (l) => `<div class="phrases">${l.phrases.map((p) => `<div class="phrase">💬 ${esc(p)}</div>`).join("")}</div>`;
 
-// Listening: the teacher reads the script aloud; the browser voice is the fallback.
-// The transcript stays hidden until he has answered, so he listens first.
-// Listening uses a real recording of the teacher, never a synthetic voice.
-// Without a recording the gate asks the teacher to read the script aloud herself.
+// Listening: a real recording — the teacher's own, or an official video embedded from YouTube
+// (never a downloaded file, and never a synthetic voice). The transcript stays hidden until
+// he has answered, so he listens first. With no file or video the teacher reads the script aloud.
 const listenHtml = (l) => `<div class="listen">
-  ${l.listen.audio
+  ${l.listen.video
+    ? `<div class="listen-video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(l.listen.video)}" title="Listening: ${esc(l.listen.title || "video")}" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+       <p class="muted listen-meta">${l.listen.seconds ? `about ${l.listen.seconds} seconds · ` : ""}watch once, without the transcript · <a href="https://www.youtube.com/watch?v=${esc(l.listen.video)}" target="_blank" rel="noopener">open on YouTube</a></p>`
+    : l.listen.audio
     ? `<audio controls preload="metadata" src="${esc(l.listen.audio)}"></audio>
        <p class="muted listen-meta">${l.listen.seconds ? `about ${l.listen.seconds} seconds · ` : ""}listen once, without the transcript</p>`
     : `<p class="listen-meta">🎧 Your teacher reads this aloud. Put the phone down and listen.</p>`}
@@ -295,6 +483,17 @@ const rulesHtml = (l) => `<div class="rules">${l.rules.map((r) => `
   <div class="rule"><h3>${esc(r.title)}</h3><div class="form">${esc(r.form)}</div><p>${esc(r.use)}</p>
     <ul>${r.ex.map((e) => `<li>${esc(e)}</li>`).join("")}</ul></div>`).join("")}</div>`;
 
+// Writing gate: prompt, short model, live word count, the four criteria. The draft stays
+// on this device (localStorage), so the teacher page shows the model and the checklist, not his text.
+const writeHtml = (l) => `<div class="write">
+  <p class="write-prompt">${esc(l.write.prompt)}</p>
+  <div class="write-model"><b>Model — ${l.write.model.trim().split(/\s+/).length} words</b><p>${esc(l.write.model)}</p></div>
+  <label class="write-field"><span>Your text · <b data-wc>0</b> / ${l.write.words} words</span>
+    <textarea rows="9" data-write></textarea></label>
+  <ul class="write-check">${l.write.checklist.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>
+  <p class="muted write-note">Draft saved on this device only.</p>
+</div>`;
+
 const answerKey = (items) => `<ol class="box">${items.map(([q, , a]) => `<li>${esc(q)} → <b>${esc(a)}</b></li>`).join("")}</ol>`;
 
 // Teacher key for the money bin: which items are switches and which are services, with the reason.
@@ -315,9 +514,9 @@ function renderTeacherLesson(l) {
       <div class="clock">50:00</div>
       <div class="now"><div class="pname">Ready for take-off</div>
         <div class="flight"><div class="bar">${l.phases.map((p) => `<span style="flex:${p.min}"></span>`).join("")}</div><div class="plane">✈</div></div></div>
-      <button data-act="toggle">▶ Take off</button>
-      <button data-act="next">Next gate ⏭</button>
-      <button data-act="reset">↺</button>
+      <button data-act="toggle" aria-label="Start the timer">▶ <span>Take off</span></button>
+      <button data-act="next" aria-label="Next gate">Next gate ⏭</button>
+      <button data-act="reset" aria-label="Reset the timer">↺</button>
     </div>
     <h2>Flight plan</h2>
     ${l.phases.map((p, i) => `
@@ -335,6 +534,7 @@ function renderTeacherLesson(l) {
     ${l.drill ? `<h2>Gap-fill answers</h2>${answerKey(l.drill)}` : ""}
     ${l.transform ? `<h2>Transformation answers</h2>${answerKey(l.transform)}` : ""}
     ${l.edit ? `<h2>Report corrections</h2><p class="muted">${esc(l.edit.note)}</p>${answerKey(l.edit.lines)}` : ""}
+    ${l.write ? `<section class="write-key"><h2>Writing task</h2><p class="muted">${esc(l.write.prompt)}</p><div class="box"><b>Model — ${l.write.model.trim().split(/\s+/).length} words:</b> ${esc(l.write.model)}</div><ul class="box">${l.write.checklist.map((c) => `<li>${esc(c)}</li>`).join("")}</ul><p class="muted">His draft is saved on his device: ask him to read it aloud.</p></section>` : ""}
     <h2>Words (${wordsOf(l).length})</h2>${vocabHtml(l, false)}
     <h2>Questions</h2>${questionsHtml(l)}
     <h2>Useful phrases</h2>${phrasesHtml(l)}
@@ -381,7 +581,9 @@ function startTimer(l) {
     if (on) timer.since = Date.now();
     else timer.elapsed = now();
     timer.running = on;
-    el('[data-act="toggle"]').textContent = on ? "⏸ Hold" : "▶ Take off";
+    const btn = el('[data-act="toggle"]');
+    btn.innerHTML = on ? "⏸ <span>Hold</span>" : "▶ <span>Take off</span>";
+    btn.setAttribute("aria-label", on ? "Pause the timer" : "Start the timer");
   };
   $app.querySelector(".timer").onclick = (e) => {
     const act = e.target.dataset.act;
@@ -427,6 +629,7 @@ function renderStudentLesson(l) {
     l.drill && [...g("drill", "Fill the gaps", "Choose the right form for each sentence. Every right answer gets a stamp."), '<div id="drill"></div>'],
     l.transform && [...g("transform", "Rewrite it", "Same meaning, new shape. Choose the rewrite that keeps the meaning."), '<div id="transform"></div>'],
     l.edit && [...g("edit", "Correct the report", "Every sentence describes the plan as if it were still going to happen. Choose the correction."), `<p class="muted">${esc(l.edit.note)}</p><div id="edit"></div>`],
+    l.write && [...g("write", "Write it", "Plan, write, then check your own text against the four criteria."), writeHtml(l)],
     [...g("quiz", "Passport control", "Match each word to its meaning. Every right answer gets a stamp."), '<div id="quiz"></div>'],
     [...g("speak", "Tell me about a trip", "Answer out loud. Use at least 5 new words and talk for 30–60 seconds."), questionsHtml(l)],
     [l.labels?.phrases || "Souvenir phrases", "Take these home and use them when you speak.", phrasesHtml(l)],
@@ -436,7 +639,7 @@ function renderStudentLesson(l) {
       <div class="ticket-main">
         <div class="pass-top"><span>FLIGHT WW-${String(l.n).padStart(3, "0")}</span><span>BOARDING PASS</span></div>
         <h1>${esc(l.title)}</h1>
-        <div class="ticket-route"><div><small>FROM</small><b>${l.from || "B1"}</b></div><div class="pass-line">✈</div><div><small>TO</small><b>${l.to || "B2"}</b></div></div>
+        <div class="ticket-route"><div><small>FROM</small><b>${l.from || "B1"}</b></div>${vehicleMark(l.routeIcon)}<div><small>TO</small><b>${l.to || "B2"}</b></div></div>
         <p>🎯 ${esc(l.goal)}</p>
       </div>
       <div class="ticket-stub"><div><small>DURATION</small><b>50 min</b></div><div><small>GATES</small><b>${gates.length}</b></div><div><small>WORDS</small><b>${wordsOf(l).length}</b></div></div>
@@ -477,12 +680,27 @@ function renderStudentLesson(l) {
     pay.onchange = draw;
     draw();
   }
+  const draft = $app.querySelector("[data-write]");
+  if (draft) {
+    const drafts = store.get("drafts", {});
+    const wc = $app.querySelector("[data-wc]");
+    const count = () => (wc.textContent = draft.value.trim() ? draft.value.trim().split(/\s+/).length : 0);
+    draft.value = drafts[l.n] || "";
+    count();
+    draft.oninput = () => {
+      count();
+      const all = store.get("drafts", {});
+      all[l.n] = draft.value;
+      store.set("drafts", all);
+    };
+  }
   quiz($app.querySelector("#quiz"), matchSections(l), l.n);
   if (l.drill) quiz($app.querySelector("#drill"), drillSections(l), `${l.n}-drill`);
   if (l.transform) quiz($app.querySelector("#transform"), transformSections(l), `${l.n}-transform`);
   if (l.edit) quiz($app.querySelector("#edit"), [{ items: l.edit.lines.map(([q, opts, a]) => [q, a, shuffle(opts)]) }], `${l.n}-edit`);
-  const review = LESSONS.filter((x) => x.n < l.n).flatMap(cardsFor).filter((x) => studied(x) && isDue(x)).slice(0, 10);
+  const review = LESSONS.filter((x) => x.n < l.n).flatMap(cardsFor).filter((x) => studied(x) && isDue(x)).sort((a, b) => cardState(a.w).due - cardState(b.w).due).slice(0, 10);
   flashcards($app.querySelector("#cards"), [...cardsFor(l), ...review]);
+  mountDotMorph($app);
 }
 
 const cardsFor = (l) => wordsOf(l).map(([w, m, e]) => ({ w, m, e, src: l.title }));
@@ -498,7 +716,7 @@ function renderAllCards() {
     </div>
     <div id="cards"></div>
     <div class="row" style="margin-top:24px"><a class="btn ghost" href="#/student">← My lessons</a></div>`;
-  const due = () => LESSONS.flatMap(cardsFor).filter((x) => studied(x) && isDue(x)).slice(0, 30);
+  const due = () => LESSONS.flatMap(cardsFor).filter((x) => studied(x) && isDue(x)).sort((a, b) => cardState(a.w).due - cardState(b.w).due).slice(0, 30);
   const pick = (k) => {
     $app.querySelectorAll(".row button").forEach((b) => b.classList.toggle("ghost", b.dataset.k !== k));
     flashcards($app.querySelector("#cards"), k === "all" ? LESSONS.flatMap(cardsFor) : k === "due" ? due() : cardsFor(lesson(k)));

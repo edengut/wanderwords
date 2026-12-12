@@ -7,7 +7,7 @@
   <title>Wanderwords · English journeys</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✈️</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <!-- Shared faces only; each lesson theme pulls its own faces on demand (see themeFonts in app.js). -->
+  <!-- Shared faces only; each lesson theme pulls its own faces on demand (see THEME_FONTS in app.js). -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Space+Mono:wght@400;700&family=Caveat:wght@600&family=Inter:wght@400;600&display=swap">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="themes/italia.css">
@@ -19,12 +19,17 @@
   <link rel="stylesheet" href="themes/vice.css">
   <link rel="stylesheet" href="themes/vault.css">
   <link rel="stylesheet" href="themes/apollo.css">
+  <link rel="stylesheet" href="themes/grant.css">
   <script src="data/index.js"></script>
+  <script src="data/inbox.js"></script>
 </head>
 <body>
   <header>
     <a href="#/" class="logo"><span class="logo-mark">✈</span> WANDERWORDS</a>
-    <div class="board"><span class="board-k">STATUS</span><span id="who"></span></div>
+    <div class="head-tools">
+      <a class="inbox-btn" href="#/inbox" aria-label="Inbox"><span aria-hidden="true">✉</span><i class="inbox-dot" data-inbox-dot hidden></i></a>
+      <div class="board"><span class="board-k">STATUS</span><span id="who"></span></div>
+    </div>
   </header>
   <main id="app"></main>
   <script src="app.js"></script>

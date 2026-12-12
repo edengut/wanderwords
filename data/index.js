@@ -279,12 +279,12 @@ window.LESSONS = [
     to: "C1",
     groups: [
       {
-        name: "Eden's 12 · future technology",
+        name: "Future technology: the core six",
         words: [
           [
             "artificial intelligence (AI)",
-            "computer systems that can think and learn like humans",
-            "Artificial intelligence can already recognise faces and voices."
+            "computer systems that perform tasks that normally need human judgement",
+            "Artificial intelligence can already read a scan and suggest a diagnosis."
           ],
           [
             "autonomous",
@@ -292,50 +292,24 @@ window.LESSONS = [
             "Autonomous cars will drive without a driver."
           ],
           [
-            "innovate",
-            "to create new ideas, products or methods",
-            "Scientists continue to innovate every year."
-          ],
-          [
-            "breakthrough",
-            "an important discovery or development",
-            "The new battery was a major breakthrough."
-          ],
-          [
             "immersive",
             "making you feel completely involved in something",
-            "Virtual reality games are very immersive."
+            "An immersive classroom can make a history lesson vivid."
           ],
-          ["transform", "to completely change something", "Technology will transform the way we live."],
           [
             "sustainable",
             "able to continue for a long time without harming the environment",
             "Future cities will use sustainable energy."
           ],
           [
-            "robotics",
-            "the science of designing and building robots",
-            "Robotics is becoming more advanced every year."
-          ],
-          [
             "enhance",
             "to improve the quality or ability of something",
-            "Special glasses can enhance our vision."
-          ],
-          [
-            "futuristic",
-            "looking or seeming like something from the future",
-            "The new building has a very futuristic design."
+            "Algorithm-based tools may enhance the accuracy of a diagnosis."
           ],
           [
             "predict",
             "to say what you think will happen in the future",
-            "Experts predict that robots will help in hospitals."
-          ],
-          [
-            "virtual reality (VR)",
-            "a computer-generated world that feels real",
-            "In virtual reality you can visit places that don't exist."
+            "Most experts predict that robots will help in hospitals."
           ]
         ]
       },
@@ -387,6 +361,7 @@ window.LESSONS = [
   },
   {
     n: 6,
+    done: true,
     title: "Twelve seconds that changed the world",
     theme: "wright",
     icon: "🛩️",
@@ -503,6 +478,7 @@ window.LESSONS = [
   },
   {
     n: 7,
+    done: true,
     title: "When the ground moves",
     theme: "seismic",
     icon: "🌍",
@@ -599,6 +575,7 @@ window.LESSONS = [
   },
   {
     n: 8,
+    done: true,
     title: "How a city gets built",
     theme: "vice",
     icon: "🎮",
@@ -707,6 +684,7 @@ window.LESSONS = [
   },
   {
     n: 9,
+    done: true,
     title: "You own the car. Who owns the seat?",
     theme: "vault",
     icon: "💰",
@@ -786,6 +764,7 @@ window.LESSONS = [
   },
   {
     n: 10,
+    done: true,
     title: "Not quite as planned",
     theme: "apollo",
     icon: "🛰️",
@@ -859,6 +838,104 @@ window.LESSONS = [
     labels: {
       cards: "🛰️ Flight cards",
       phrases: "🗣️ Handover phrases"
+    },
+    phaseCount: 8
+  }
+,
+  {
+    n: 11,
+    done: false,
+    title: "An art grant for baby geniuses",
+    theme: "grant",
+    icon: "🎨",
+    routeIcon: "🛴",
+    from: "B2",
+    to: "C1",
+    groups: [
+      {
+        name: "Applying for money",
+        words: [
+          [
+            "grant",
+            "money given for a project, not paid back",
+            "The foundation awards grants to young artists."
+          ],
+          [
+            "apply / applicant",
+            "ask formally for something / the person who asks",
+            "You apply online; every applicant sends a short project description."
+          ],
+          [
+            "application",
+            "the formal request you send",
+            "Her application was two pages long."
+          ],
+          [
+            "eligible / eligibility",
+            "allowed to take part / the state of being allowed",
+            "Artists under 25 are eligible; check the eligibility rules first."
+          ],
+          [
+            "submit / submission",
+            "send something for judgement / the thing you send",
+            "Submit one work sample; late submissions are not read."
+          ],
+          [
+            "reimburse",
+            "pay someone back for money they spent",
+            "Equipment can be rented, and the cost is reimbursed."
+          ],
+          [
+            "stipend",
+            "a small regular payment to support living or work costs",
+            "The grant is a one-off stipend of $2,000."
+          ]
+        ]
+      },
+      {
+        name: "Reading a funder honestly",
+        words: [
+          [
+            "tax-exempt",
+            "not required to pay tax, as a registered charity is",
+            "The site says it is applying to become tax-exempt."
+          ],
+          [
+            "in the process of",
+            "partway through, not finished",
+            "It is in the process of applying for charitable status."
+          ],
+          [
+            "donation",
+            "money given to support a cause",
+            "Donations fund the grants."
+          ],
+          [
+            "transparency / transparent",
+            "being open about money and decisions",
+            "A charity's transparency shows in its accounts."
+          ],
+          [
+            "portfolio",
+            "a collection of your work",
+            "Send a portfolio of three pieces."
+          ],
+          [
+            "commission",
+            "an order to create a specific work for a fee",
+            "The fund does not commission work; it makes grants."
+          ],
+          [
+            "legacy",
+            "what a person leaves behind after they die",
+            "The foundation says it is honouring his legacy."
+          ]
+        ]
+      }
+    ],
+    labels: {
+      cards: "🎨 Grant cards",
+      phrases: "🗣️ Pitch phrases"
     },
     phaseCount: 8
   }

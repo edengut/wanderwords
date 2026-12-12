@@ -23,7 +23,7 @@ for (const file of fs.readdirSync(path.join(root, "data/lessons")).filter((f) =>
   Object.assign(bodies, content);
 }
 
-const GATES = ["warmup", "reading", "story", "listen", "pay", "rules", "drill", "transform", "edit", "words", "quiz", "speak"];
+const GATES = ["warmup", "reading", "story", "listen", "pay", "rules", "drill", "transform", "edit", "write", "words", "quiz", "speak"];
 const seen = new Set();
 
 for (const stub of INDEX) {
@@ -61,6 +61,7 @@ for (const stub of INDEX) {
     if (!fs.existsSync(path.join(root, photo.img))) problems.push(`${tag}: missing story image ${photo.img}`);
   }
   if (full.listen?.audio && !fs.existsSync(path.join(root, full.listen.audio))) problems.push(`${tag}: missing audio ${full.listen.audio}`);
+  if (full.listen?.video && !/^[A-Za-z0-9_-]{11}$/.test(full.listen.video)) problems.push(`${tag}: listen.video must be a YouTube id (11 characters), not a URL or a file`);
   for (const item of full.pay?.items || []) {
     const [name, price, kind] = item;
     if (!Array.isArray(item) || item.length !== 4) problems.push(`${tag}: pay item is not [name, price, kind, note]: ${name}`);
@@ -73,6 +74,14 @@ for (const stub of INDEX) {
       const [q, options, answer] = item;
       if (!Array.isArray(options) || !options.includes(answer)) problems.push(`${tag}: ${label} answer not among options: ${q}`);
     }
+  }
+
+  if (full.write) {
+    if (!full.write.prompt || !full.write.model) problems.push(`${tag}: write needs a prompt and a model`);
+    if (!(full.write.checklist || []).length) problems.push(`${tag}: write needs a checklist`);
+    if (!full.write.words) problems.push(`${tag}: write needs a target word count`);
+    const modelWords = (full.write.model || "").trim().split(/\s+/).length;
+    if (full.write.words && modelWords > full.write.words) problems.push(`${tag}: write model is ${modelWords} words, longer than the ${full.write.words}-word target`);
   }
 
   if (!(full.questions || []).length) problems.push(`${tag}: no speaking questions`);
