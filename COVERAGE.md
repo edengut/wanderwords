@@ -1,5 +1,7 @@
 # What's used from Eden's PDFs
 
+**Where we are (12 Dec 2026):** 11 lessons built, all landed. Four of the five source PDFs are in use; the travel material is most of the way through, the technology PDFs are fully mined, and the areas below are what a 12th lesson and beyond can draw on.
+
 Source: `../Data/Eden's_Files/`. ✅ = used in a lesson (lesson number), ⬜ = not used yet. Update this file with every new lesson.
 
 ## Travel_Vocabulary_B1_to_B2.pdf
@@ -34,12 +36,12 @@ Source: `../Data/Eden's_Files/`. ✅ = used in a lesson (lesson number), ⬜ = n
 ## B2_Lesson_Future_of_Technology.pdf
 | Section | Status |
 |---|---|
-| 12-word vocabulary table | ✅ L5 (all 12, group "Eden's 12 · future technology") |
-| Reading text: What Will Technology Look Like in 2040? | ✅ L5 (full text; used for C1 stance/hedging work, not B2 comprehension) |
+| 12-word vocabulary table | ◐ L5 keeps 6 of the 12 as its core group (AI, autonomous, immersive, sustainable, enhance, predict); the other 6 are covered by the argument-language group and the recycling rule |
+| Reading text: What Will Technology Look Like in 2040? | ◐ L5 replaced it with a 389-word stance-heavy text written from its claims, so every target word appears and the C1 analysis has something to analyse |
 | Comprehension questions 1–5 | ⬜ replaced by C1 inference/attitude questions |
 | Discussion questions | ◐ L5 debate questions are harder versions of these |
-| Vocabulary practice (5 gap-fill) | ⬜ replaced by 15 C1 word-formation/transformation items |
-| Homework "My Life in 2040" (80–120 words) | ⬜ replaced by a 220–260-word C1 essay |
+| Vocabulary practice (5 gap-fill) | ◐ replaced by 10 word-formation and transformation items |
+| Homework "My Life in 2040" (80–120 words) | ⬜ replaced by a 180–220-word essay |
 | Optional invention challenge | ⬜ |
 
 ## Travel_Vocabulary_Matching_Quiz.pdf
@@ -59,3 +61,11 @@ The app builds its own matching quiz per lesson from these words, so the PDF qui
 - L11 An art grant for baby geniuses (two halves. **Reading**: a 460-word biography of Oliver Tree built from published interview material — Santa Cruz, circus parents, the motor home, CalArts music technology, the Whethan feature, the bowl-cut character, *Life Goes On*, the 2026 Rio crash — paraphrased throughout, no lyrics quoted, no invented quotes. **Document**: the foundation's own live page, read for claim vs evidence: 501(c)(3) "in the process of applying", not accepting submissions, no EIN. 14 words in two groups, cleft sentences + nominalisation, 10 gap-fill (3 recycled) + 5 key-word transformations, **new `write` gate**: a 120–160-word grant application with model, live word count and four criteria, 90-second pitch + hostile questions, and **new `listen.video`**: the Woody Show clip embedded from YouTube (id validated; "open on YouTube" fallback), 6 questions, transcript summary only. `grant` theme in the founder's own visual language — galaxy navy, nebula violet, rocket pink, confetti strip, scooter/rocket/UFO/VHS/guitar/crash stamps. `story` gate carries two CC BY 3.0 photographs from Wikimedia Commons in `img/tree/`.) Facts are what the site states about itself — 501(c)(3) "in the process of applying", not accepting submissions, no EIN published — and the lesson teaches that distinction)
 - Inbox: `#/inbox` holds one real message (K8 Games) built from the lesson-8 homework — GGG, grand, grand, grand — with a "Try now" button that opens the actual playable build at `#/game`.
 - Still saved for later: his Barcelona trip
+
+## Planned next (from the gaps above)
+
+1. **L12 — travel, second conditional.** Conversation §4 (hypotheticals) + travel vocabulary §2 (city break, package holiday, backpacking, itinerary) and the six leftover phrasal verbs (look around, take off, pick up, drop off, get away, turn back). Second conditional + `wish / if only`.
+2. **L13 — his Barcelona trip.** Personal narrative, past simple vs past continuous vs past perfect in a real story, travel problems §5 revisited, and the first recorded listening made from his own trip.
+3. **B2 speaking phrases (§7)** folded into L12–L13 warm-ups rather than a lesson of its own.
+4. **End-of-course review** built from `Travel_Vocabulary_Matching_Quiz.pdf`, using the app's own quiz generator over all decks.
+5. **Retro-fits before new content:** raise L4 to B2 (passive + word families drilled), add a writing task to L6, L8 and L9, add in-gate reading comprehension to the lessons that only ask questions aloud, and record the listening scripts for L7, L8 and L10 (`audio/SCRIPTS.md`).

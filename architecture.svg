@@ -28,7 +28,7 @@
   <desc>Static site architecture: files, runtime, rendered pages, the lesson data contract split into an always-loaded index and lazy lesson bodies, course position, how to extend it, and the build checks.</desc>
   <rect class="bg" width="1600" height="1484"/>
   <text class="h" x="40" y="52">Wanderwords — architecture</text>
-  <text class="det" x="40" y="76">static site · no build step · 10 lessons · one lesson object drives four views · state in localStorage</text>
+  <text class="det" x="40" y="76">static site · no build step · 11 lessons · an inbox and a playable game · one lesson object drives four views · state in localStorage</text>
   <text class="det" x="1560" y="52" text-anchor="end">2026-11-22</text>
   <text class="det" x="1560" y="72" text-anchor="end">verified: 11 routes clean · 0 accessibility violations · no blur / no opacity-on-scroll</text>
 
@@ -111,7 +111,7 @@
 
   <rect class="box" x="996" y="148" width="272" height="96"/>
   <text class="lbl" x="1008" y="168">Student lesson</text>
-  <text class="det" x="1008" y="186">ticket → 8–10 gates → check-in list</text>
+  <text class="det" x="1008" y="186">ticket → 11 gates → check-in list</text>
   <text class="det" x="1008" y="202">warm-up · read · listen · rules · words</text>
   <text class="det" x="1008" y="218">drill · transform · quiz · speak · cards</text>
   <text class="det" x="1008" y="234">challenge + homework</text>
@@ -133,12 +133,12 @@
   <text class="lbl" x="1296" y="276">Cards (all words)</text>
   <text class="det" x="1296" y="294">deck per lesson + all + due today</text>
   <text class="det" x="1296" y="310">built from LESSONS, never hard-coded</text>
-  <text class="det" x="1296" y="326">9 decks now</text>
+  <text class="det" x="1296" y="326">11 decks now</text>
 
   <text class="det" x="996" y="366">theme engine:  body.&lt;theme&gt;  →  themes/&lt;theme&gt;.css  +  THEME_FONTS[theme]</text>
 
   <!-- ============ 4. DATA MODEL ============ -->
-  <text class="sec" x="40" y="480">4 · ONE LESSON OBJECT (data/lessons.js)</text>
+  <text class="sec" x="40" y="480">4 · ONE LESSON OBJECT (data/index.js + lN.js)</text>
   <rect class="panel" x="40" y="492" width="1520" height="286"/>
 
   <rect class="boxData" x="56" y="508" width="230" height="72"/>
@@ -243,7 +243,7 @@
 
     <rect class="box" x="792" y="870" width="176" height="120"/>
     <text class="lbl" x="804" y="892">L5</text><text class="det" x="804" y="910">B2→C1</text>
-    <text class="det" x="804" y="928">hedging · word form</text><text class="det" x="804" y="946">22 words · too hard</text>
+    <text class="det" x="804" y="928">hedging · word form</text><text class="det" x="804" y="946">16 words · light C1</text>
     <rect x="804" y="958" width="120" height="8" fill="#6b3d5f"/><rect x="804" y="958" width="120" height="8" fill="#d98ac0"/>
 
     <rect class="box" x="976" y="870" width="176" height="120"/>
@@ -257,14 +257,14 @@
     <rect x="1172" y="958" width="120" height="8" fill="#6b3d5f"/><rect x="1172" y="958" width="98" height="8" fill="#d98ac0"/>
 
     <rect class="boxHot" x="1344" y="870" width="200" height="120"/>
-    <text class="lbl" x="1356" y="892">L8 — now</text><text class="det" x="1356" y="910">B2→C1</text>
+    <text class="lbl" x="1356" y="892">L11 — now</text><text class="det" x="1356" y="910">B2→C1</text>
     <text class="det" x="1356" y="928">process · chronology</text><text class="det" x="1356" y="946">18 words · listening</text>
     <rect x="1356" y="958" width="120" height="8" fill="#2c4f7c"/><rect x="1356" y="958" width="98" height="8" fill="#6ea8ff"/>
   </g>
 
-  <text class="det" x="56" y="1020">fixed this cycle:  L2/L3 duplicate vehicle closed (history)  ·  L5 C1 mechanics now recur via transform[]  ·  L7 grammar raised from B1 to C1  ·  L8 adds the first listening gate</text>
-  <text class="det" x="56" y="1044">still open:  your teacher's recording for L8 (script in audio/SCRIPTS.md)  ·  L9 should break the 18-word / 12-gap / 6-rewrite template  ·  progress has no course-level screen yet</text>
-  <text class="det" x="56" y="1068">delivery:  GitHub Pages (public, noindex) from repo root  ·  local preview: python3 serve.py 8788  ·  photos: public-domain / CC0, 3 credited press shots in L8</text>
+  <text class="det" x="56" y="1020">done:  L11 adds the write gate and an embedded video listen  ·  the student inbox carries a K8 letter built from his lesson-8 homework  ·  #/game is his GGG design, playable  ·  a 20-dot icon morphs scooter → glasses → bowl cut → guitar → rocket → cassette</text>
+  <text class="det" x="56" y="1044">still open:  recordings for L7/L8/L10 (scripts in audio/SCRIPTS.md)  ·  L4 sits at B1+ and should be raised to B2  ·  the write gate exists only in L11  ·  no course-level progress screen</text>
+  <text class="det" x="56" y="1068">delivery:  edengut.github.io/wanderwords (public, noindex)  ·  local preview: python3 serve.py 8788  ·  photos: public-domain / CC0 / CC BY, credits in img/CREDITS.md</text>
 
 
   <!-- ============ 6. EXTENDING ============ -->
@@ -273,7 +273,7 @@
 
   <rect class="box" x="56" y="1184" width="486" height="100"/>
   <text class="lbl" x="68" y="1206">Add a lesson</text>
-  <text class="det" x="68" y="1226">1 object in data/lessons.js · 1 theme file + 1 link + 1 font entry</text>
+  <text class="det" x="68" y="1226">1 object in data/index.js + 1 body in data/lessons/lN.js · 1 theme file + 1 link + 1 font entry</text>
   <text class="det" x="68" y="1244">0 changes to app.js — the views read the object, never the lesson number</text>
   <text class="det" x="68" y="1262">risk: a typo in the object breaks one page silently — run validate-lessons.js</text>
 
